@@ -32,7 +32,9 @@ Use the tokens in [globals.css](app/globals.css). White paper, black text, and f
 
 Use the square logo tile and underlined wordmark from the shared header. The top edge carries a 2 px stripe in four equal segments, from left to right in blue, orange, green, and pink.
 
-Use the project accent for its Projects menu swatch, title underline, explore arrow, and primary action. Use white text on blue buttons and ink text on green and pink. Set `data-project` to the project slug on its page, catalog entry, or menu link so descendants inherit `--project-accent` and `--on-project-accent`. Shared Hen Local actions use blue. Secondary actions use the outlined button. Keep project features on white with square edges. Show real screenshots in their original colors, at their native proportions, with a caption and a link to the full image.
+The Projects menu opens on mouse hover, tap, or keyboard activation. Use a light blue tint on the open trigger and each project's tint on its menu row. The chevron turns as the list fades into view. Keep both transitions immediate when reduced motion is enabled.
+
+Use the project accent for its Projects menu swatch, project-page title underline, catalog arrow, and primary action. Use white text on blue buttons and ink text on green and pink. Set `data-project` to the project slug on its page, catalog entry, or menu link so descendants inherit `--project-accent` and `--on-project-accent`. Shared Hen Local actions use blue. Secondary actions use the outlined button. Keep project features on white with square edges. Show real screenshots in their original colors, at their native proportions, with a caption and a link to the full image.
 
 ## Typography
 
@@ -48,7 +50,9 @@ English pages use the existing self-hosted **Manrope** variable font. Chinese pa
 
 ## Project layouts
 
-The homepage gives Live Translator a full-width feature and places Player and Meeting Agent side by side beneath it. At phone widths, stack the projects in reading order. Give each project equal prominence in the Projects menu. The subject of its sketch, its name, and its actual capabilities establish each project's identity.
+The homepage hero links directly to Live Translator. The catalog gives it a full-width feature and places Player and Meeting Agent side by side beneath it. At phone widths, stack the projects in reading order. Give each project equal prominence in the Projects menu.
+
+Each catalog card is a single link that includes the sketch, title, and action. Separate cards with white space and a pale tint of the project color. Keep card titles in plain ink. On hover or keyboard focus, deepen the tint and move the action arrow slightly to the right. Keyboard focus also outlines the full card. With reduced motion enabled, use the color and focus cues alone.
 
 Use the shared hero, navigation, button styles, and page gutter for project introductions. Place product-specific screenshots and features below the introduction. The Translator page also carries its live caption demonstration, workflow, beta survey link, and full conference showcase. The homepage links to that showcase through a compact GOSIM section.
 

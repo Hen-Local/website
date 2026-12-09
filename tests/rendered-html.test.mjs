@@ -123,14 +123,23 @@ test("the catalog and dedicated pages expose the verified project destinations b
   for (const locale of ["zh", "en"]) {
     const readPage = async (path) => (await readFile(new URL(`../dist/client/${locale}/${path}index.html`, import.meta.url), "utf8")).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
     const home = await readPage("");
-    assert.ok(home.includes(`href="${org}"`));
+    const hero = home.match(/<main\b[^>]*>\s*(<section\b[\s\S]*?<\/section>)/)?.[1];
+    const heroLinks = [...hero.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]*)/g)];
+    assert.deepEqual(heroLinks.map(([, href]) => href), [`/${locale}/projects/live-translator/`, org]);
+    assert.equal(heroLinks[0][2].trim(), locale === "en" ? "Check out Live Translator" : "了解实时翻译");
     assert.match(home, /id="about"/);
     const menu = home.match(/<details[^>]*class="project-menu"[\s\S]*?<\/details>/)?.[0];
     const catalog = home.match(/<section id="projects"[\s\S]*?<\/section>/)?.[0];
+    const cards = [...catalog.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)];
+    assert.equal(cards.length, Object.keys(destinations).length);
     for (const [id, { repo, action }] of Object.entries(destinations)) {
       const path = `projects/${id}/`;
       const href = `href="/${locale}/${path}"`;
-      assert.ok(menu?.includes(href) && catalog?.includes(href), id + " must appear in the menu and catalog");
+      assert.ok(menu?.includes(href));
+      const card = cards.find(([, attrs]) => attrs.includes(href));
+      assert.ok(card, id + " must have a catalog link");
+      assert.match(card[2], /<h3>/);
+      assert.match(card[2], /<img\b/);
       const project = await readPage(path);
       assert.ok(project.includes(`href="${org}/${repo}"`));
       assert.ok(project.includes(`href="${id === "live-translator" ? "/" + locale + "/" : ""}${action}"`));

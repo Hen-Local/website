@@ -25,14 +25,15 @@ export function SiteHeader({ page }: { page: Page }) {
   const t = useTranslations("umbrella");
   const product = useTranslations("catalog");
   const menu = useRef<HTMLDetailsElement>(null);
+  const openedByHover = useRef(false);
   useEffect(() => {
     function dismiss(event: PointerEvent) {
       if (menu.current?.open && event.target instanceof Node && !menu.current.contains(event.target)) menu.current.open = false;
     }
     function escape(event: KeyboardEvent) {
       if (event.key !== "Escape" || !menu.current?.open) return;
+      if (menu.current.contains(document.activeElement)) menu.current.querySelector("summary")?.focus();
       menu.current.open = false;
-      menu.current.querySelector("summary")?.focus();
     }
     document.addEventListener("pointerdown", dismiss);
     document.addEventListener("keydown", escape);
@@ -45,10 +46,28 @@ export function SiteHeader({ page }: { page: Page }) {
   return <header className="site-header catalog-header">
       <Brand />
       <nav className="catalog-nav" aria-label={t("navigation")}>
-        <details className="project-menu" ref={menu} onBlur={(event) => {
-          if (menu.current && !event.currentTarget.contains(event.relatedTarget)) menu.current.open = false;
-        }}>
-          <summary>{t("projects")} <span aria-hidden="true" className="chevron" /></summary>
+        <details className="project-menu" ref={menu}
+          onPointerEnter={(event) => {
+            if (event.pointerType !== "mouse" || event.currentTarget.open) return;
+            openedByHover.current = true;
+            event.currentTarget.open = true;
+          }}
+          onPointerLeave={(event) => {
+            if (event.pointerType === "mouse" && openedByHover.current && !event.currentTarget.querySelector("a:focus")) {
+              event.currentTarget.open = false;
+            }
+          }}
+          onToggle={(event) => {
+            if (!event.currentTarget.open) openedByHover.current = false;
+          }}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
+          }}>
+          <summary onClick={(event) => {
+            // Let a click keep a hover-open menu available until explicitly dismissed.
+            if (event.detail > 0 && menu.current?.open && openedByHover.current) event.preventDefault();
+            openedByHover.current = false;
+          }}>{t("projects")} <span aria-hidden="true" className="chevron" /></summary>
           <div className="project-menu-list">
             {projectIds.map((id) => <a key={id} data-project={id} href={localizedHref(locale, id)} aria-current={page === id ? "page" : undefined}>
               {product(`${id}.name`)}

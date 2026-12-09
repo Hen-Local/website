@@ -73,7 +73,6 @@ html[lang="zh-CN"] body { font-family: "PingFang SC", "Microsoft YaHei", "Noto S
 .site-header nav { display: flex; gap: 28px; }
 .site-header nav a, footer a { font-size: 12px; font-weight: 600; letter-spacing: .04em; }
 .site-header nav a { padding: 10px 0; }
-.site-header nav a:hover { box-shadow: inset 0 -2px var(--blue); }
 .header-actions { justify-self: end; display: flex; align-items: center; gap: 12px; }
 .contact-link { min-height: 44px; padding: 0 20px; display: inline-flex; align-items: center; border: 1px solid var(--blue); background: var(--blue); color: white; font-size: 13px; font-weight: 600; letter-spacing: .02em; }
 .contact-link:hover { background: var(--ink); border-color: var(--ink); }
@@ -99,7 +98,7 @@ html[lang="zh-CN"] body { font-family: "PingFang SC", "Microsoft YaHei", "Noto S
 .ready i { background: var(--green); box-shadow: 0 0 0 3px rgba(81,249,27,.2); }
 .subtitle-topline i { background: var(--pink); box-shadow: 0 0 0 3px rgba(255,0,115,.2); }
 .hero-title { max-width: 100%; margin: 30px 0 24px; font-size: clamp(32px, 3.1vw, 46px); line-height: 1.22; font-weight: 650; letter-spacing: -.045em; }
-.hero-title em, .project-catalog [data-project] h3 { color: var(--ink); font-style: normal; text-decoration: underline; text-decoration-color: var(--project-accent); text-decoration-thickness: 2px; text-underline-offset: .18em; }
+.hero-title em { color: var(--ink); font-style: normal; text-decoration: underline; text-decoration-color: var(--project-accent); text-decoration-thickness: 2px; text-underline-offset: .18em; }
 main[data-locale="zh"] .hero-title { line-height: 1.4; letter-spacing: -.04em; }
 .hero-lede { max-width: 440px; margin: 0; color: #58534c; font-size: 15px; line-height: 1.85; }
 .beta-invite { max-width: 440px; margin: 16px 0 0; font-size: 1rem; line-height: 1.65; }
