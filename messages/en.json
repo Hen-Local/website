@@ -9,20 +9,17 @@
     "downloadBeta": "Download beta",
     "surveyNote": "Submit the survey to download the free Mac beta.",
     "macRequirements": "Apple silicon Mac · macOS 14 or later",
-    "brandName": "HEN LOCAL",
+    "brandName": "Hen Local",
     "productName": "Live Translator"
   },
-  "home": {
+  "translator": {
     "previewLabel": "HEN LOCAL LIVE TRANSLATOR interface preview",
-    "homeLabel": "HEN LOCAL home",
-    "navLabel": "Primary navigation",
     "nav": {
       "0": "How it works",
       "1": "Events",
       "2": "Privacy",
       "3": "Use cases"
     },
-    "edition": "Launching soon",
     "hero": {
       "0": "Live meeting translation",
       "1": "on your Mac."
@@ -109,7 +106,7 @@
     "hardwareAlt": "An audio interface, USB microphone, or wireless microphone connects to the Mac, with bilingual captions sent to a display over HDMI or screen casting."
   },
   "contact": {
-    "back": "Back to home",
+    "back": "Back to Live Translator",
     "title": "Beta survey",
     "replyTitle": "System requirements",
     "privacy": "Please leave out confidential details, other people’s information, recordings, and transcripts.",
@@ -141,7 +138,7 @@
     "1": {
       "name": "GOSIM Shenzhen 2026",
       "detail": "Shenzhen · Open-source conference",
-      "scale": "Around 1,000 attendees",
+      "scale": "Over 2,500 attendees",
       "imageAlt": "GOSIM Shenzhen 2026 promotional key visual with a blue and gold skyline"
     },
     "2": {
@@ -164,9 +161,84 @@
     }
   },
   "seo": {
-    "homeTitle": "HEN LOCAL Live Translator for Mac",
-    "homeDescription": "Get live bilingual captions and translated speech on your Mac. Launching soon. Submit the survey to download the free beta.",
-    "contactTitle": "Beta survey — HEN LOCAL Live Translator",
-    "contactDescription": "Submit the survey to download the free Mac beta."
+    "home": {
+      "title": "Hen Local · Local-first AI projects",
+      "description": "Open-source AI experiences for communication, media, and everyday collaboration."
+    },
+    "contact": {
+      "title": "Beta survey — HEN LOCAL Live Translator",
+      "description": "Submit the survey to download the free Mac beta."
+    }
+  },
+  "umbrella": {
+    "navigation": "Main navigation",
+    "projects": "Projects",
+    "about": "About",
+    "eyebrow": "Open-source · Local-first AI",
+    "headlineFirst": "Intelligence",
+    "headlineSecond": "that stays",
+    "headlineAccent": "local.",
+    "intro": "Open-source AI experiences for communication, media, and everyday collaboration.",
+    "explore": "Explore projects",
+    "ourProjects": "Our projects",
+    "flagship": "Flagship project",
+    "liveLabel": "Live translation",
+    "concepts": "Concept illustrations of the three projects.",
+    "fieldTitle": "Live Translator at GOSIM",
+    "fieldCopy": "Bilingual captions for open-source talks in Paris and Shenzhen.",
+    "moreEvents": "See deployments",
+    "philosophy": "Local by design. Open by nature.",
+    "values": "On-device intelligence · Privacy · Open source",
+    "aboutCopy": "Hen Local builds AI tools that run where you use them. Keep your audio, media, and transcripts on your device, and help shape the projects on GitHub.",
+    "features": "Features",
+    "repository": "GitHub repository",
+    "privateRepo": "Private GitHub repository",
+    "technical": "From audio to captions",
+    "technicalCopy": "Dora connects audio capture, Qwen3-ASR speech recognition, and a local translation model. The Mac app displays the original and translated text together in a resizable subtitle window.",
+    "translatorShot": "Live Translator interface preview with language, audio input, and subtitle controls.",
+    "screenshots": "Screenshots"
+  },
+  "catalog": {
+    "live-translator": {
+      "name": "Live Translator",
+      "title": "Live Translator for Mac · Hen Local",
+      "teaser": "Real-time translation. Across languages, without relying on the cloud.",
+      "description": "Follow live speech with bilingual captions and translated audio on your Mac. Explore the workflow, conference deployments, and free beta.",
+      "explore": "Explore Translator"
+    },
+    "player": {
+      "name": "Player",
+      "title": "Player · Hen Local",
+      "teaser": "A local-first media playback experience.",
+      "description": "Watch a film or listen to a recording with bilingual subtitles generated on your Mac.",
+      "explore": "Explore Player",
+      "action": "Download for macOS",
+      "requirements": "Apple silicon · macOS 14 or later",
+      "preview": "Player displaying Japanese and English subtitles over a film of Mount Fuji.",
+      "secondPreview": "The audio view with a timestamped transcript alongside playback.",
+      "feature1": "Two languages on screen",
+      "detail1": "Read the original dialogue and its translation together as the video plays.",
+      "feature2": "Jump to a line",
+      "detail2": "Select a timestamped line in the sidebar to replay that part of a video or recording.",
+      "feature3": "Keep your subtitles",
+      "detail3": "Download the models once, generate subtitles offline, and use them again on your next viewing."
+    },
+    "meeting-agent": {
+      "name": "Meeting Agent",
+      "title": "Meeting Agent · Hen Local",
+      "teaser": "Local-first AI for everyday meetings and collaboration.",
+      "description": "Follow a Chinese–English discussion live, see who spoke, and review a draft of the meeting minutes. Audio processing runs on the room’s Mac.",
+      "explore": "Explore Agent",
+      "action": "Set up from source",
+      "requirements": "Apple silicon Mac · Source setup",
+      "preview": "Live bilingual subtitle wall from the original Forum Agent interface.",
+      "secondPreview": "Operator console in the original Forum Agent web interface.",
+      "feature1": "Follow each speaker",
+      "detail1": "Anonymous speaker labels keep turns distinct in a mixed Chinese and English transcript.",
+      "feature2": "Share live captions",
+      "detail2": "Put bilingual subtitles on a room display while the operator manages the session on the Mac.",
+      "feature3": "Review the minutes",
+      "detail3": "Review highlights alongside their supporting quotes, then generate a draft for the meeting record."
+    }
   }
 }

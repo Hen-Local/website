@@ -3,15 +3,16 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
 
-test("exports the 很 Local landing page", async () => {
-  const html = await readFile(new URL("../dist/client/zh/index.html", import.meta.url), "utf8");
+test("preserves the original Live Translator page and conference showcases", async () => {
+  const html = await readFile(new URL("../dist/client/zh/projects/live-translator/index.html", import.meta.url), "utf8");
 
   assert.match(html, /很 Local 实时翻译/);
   assert.match(html, /很 Local/);
   assert.match(html, /会议实时翻译/);
   assert.match(html, /就在你的 Mac 上/);
   assert.match(html, /音频在 Mac 上处理/);
-  assert.match(html, /正式版即将上线/);
+  assert.match(html, /GOSIM Shenzhen 2026/);
+  assert.match(html, /GOSIM Paris 2026/);
   assert.match(html, /国际论坛与发布会/);
   assert.match(html, /需要联网吗/);
   assert.match(html, /支持哪些 Mac/);
@@ -89,13 +90,13 @@ test("keeps same-document history out of the static host's RSC navigation loop",
 });
 
 
-test("both homepages send visitors to the survey and keep installer links off the public pages", async () => {
+test("both Translator pages link to the survey and keep the installer behind submission", async () => {
   for (const locale of ["zh", "en"]) {
     const page = (path) => readFile(new URL(`../dist/client/${locale}/${path}index.html`, import.meta.url), "utf8");
-    const home = await page("");
+    const home = await page("projects/live-translator/");
     const form = await page("contact/");
     const path = `href="/${locale}/contact/"`;
-    for (const section of ["header", 'section class="hero"', 'section class="access-section"', "footer"]) {
+    for (const section of ['section class="hero"', 'section class="access-section"']) {
       const start = home.indexOf(`<${section}`);
       assert.notEqual(start, -1);
       const end = home.indexOf(`</${section.split(" ")[0]}>`, start);
@@ -103,12 +104,40 @@ test("both homepages send visitors to the survey and keep installer links off th
       const links = [...home.slice(start, end).matchAll(/<a\b([^>]*)>([^<]*)<\/a>/g)];
       assert.deepEqual(links.filter(([, attrs]) => attrs.includes(path)).map(([, , text]) => text), [label]);
     }
-    assert.match(home, locale === "zh" ? /正式版即将上线/ : /Launching soon/);
     const surveyNote = locale === "zh" ? "提交问卷后即可免费下载 Mac 测试版。" : "Submit the survey to download the free Mac beta.";
     assert.ok(home.includes(surveyNote));
     assert.ok(form.includes(surveyNote));
     for (const html of [home, form]) {
       assert.doesNotMatch(html, /modelscope\.cn|href="[^"]*\.dmg|Stripe|US\$20|¥|特惠价|成本方式|询价|订阅版下载准备中|special monthly offer|120 free minutes/i);
     }
+  }
+});
+
+test("the catalog and dedicated pages expose the verified project destinations before hydration", async () => {
+  const org = "https://github.com/Hen-Local";
+  const destinations = {
+    "live-translator": { repo: "Hen-Local-Translator", action: "contact/" },
+    player: { repo: "Hen-Local-Player", action: org + "/Hen-Local-Player/releases/latest" },
+    "meeting-agent": { repo: "Hen-Local-Meeting-Agent", action: org + "/Hen-Local-Meeting-Agent#quickstart" },
+  };
+  for (const locale of ["zh", "en"]) {
+    const readPage = async (path) => (await readFile(new URL(`../dist/client/${locale}/${path}index.html`, import.meta.url), "utf8")).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+    const home = await readPage("");
+    assert.ok(home.includes(`href="${org}"`));
+    assert.match(home, /id="about"/);
+    const menu = home.match(/<details[^>]*class="project-menu"[\s\S]*?<\/details>/)?.[0];
+    const catalog = home.match(/<section id="projects"[\s\S]*?<\/section>/)?.[0];
+    for (const [id, { repo, action }] of Object.entries(destinations)) {
+      const path = `projects/${id}/`;
+      const href = `href="/${locale}/${path}"`;
+      assert.ok(menu?.includes(href) && catalog?.includes(href), id + " must appear in the menu and catalog");
+      const project = await readPage(path);
+      assert.ok(project.includes(`href="${org}/${repo}"`));
+      assert.ok(project.includes(`href="${id === "live-translator" ? "/" + locale + "/" : ""}${action}"`));
+      const screenshots = [...project.matchAll(/<img[^>]* src="(\/projects\/[^"]+)"/g)];
+      assert.ok(screenshots.length > 0);
+      for (const [, src] of screenshots) await readFile(new URL("../dist/client" + src, import.meta.url));
+    }
+    assert.ok(home.includes(`href="/${locale}/projects/live-translator/#projects"`));
   }
 });

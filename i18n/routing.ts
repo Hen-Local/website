@@ -2,7 +2,13 @@ export const locales = ["zh", "en"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "zh";
 export const localeStorageKey = "hen-local-locale";
-export type Page = "home" | "contact";
+export const projectIds = ["live-translator", "player", "meeting-agent"] as const;
+export type ProjectId = (typeof projectIds)[number];
+export type Page = "home" | "contact" | ProjectId;
+
+export function isProject(value: string): value is ProjectId {
+  return projectIds.some((project) => project === value);
+}
 
 export function isLocale(value: unknown): value is Locale {
   return locales.some((locale) => locale === value);
@@ -12,7 +18,8 @@ export function localizedHref(locale: Locale, page: Page = "home", search = "", 
   const query = new URLSearchParams(search);
   query.delete("lang");
   const suffix = query.toString();
-  return `/${locale}/${page === "contact" ? "contact/" : ""}${suffix ? `?${suffix}` : ""}${hash}`;
+  const path = page === "home" ? "" : page === "contact" ? "contact/" : `projects/${page}/`;
+  return `/${locale}/${path}${suffix ? `?${suffix}` : ""}${hash}`;
 }
 
 export const htmlLanguages: Record<Locale, string> = { zh: "zh-CN", en: "en" };

@@ -1,0 +1,33 @@
+{
+  "watch.webp": {
+    "source": "https://github.com/Hen-Local/Hen-Local-Player/blob/main/docs/screenshots/readme/watch.webp"
+  },
+  "audio.webp": {
+    "source": "https://github.com/Hen-Local/Hen-Local-Player/blob/main/docs/screenshots/readme/audio.webp"
+  },
+  "forum-subtitles.webp": {
+    "source": "https://github.com/Hen-Local/Hen-Local-Meeting-Agent/blob/main/docs/img/subtitles.png",
+    "description": "Original Forum Agent subtitle wall, resized and converted to WebP."
+  },
+  "forum-console.webp": {
+    "source": "https://github.com/Hen-Local/Hen-Local-Meeting-Agent/blob/main/docs/img/console.png",
+    "description": "Original Forum Agent operator console, converted to WebP."
+  },
+  "translator-interface-en.webp": {
+    "source": "https://github.com/Hen-Local/Hen-Local-Translator",
+    "description": "Capture of the Translator application’s built-in browser preview."
+  },
+  "translator-interface-zh.webp": {
+    "source": "https://github.com/Hen-Local/Hen-Local-Translator",
+    "description": "Capture of the Translator application’s built-in browser preview."
+  },
+  "../illustrations/scene-player.webp": {
+    "source": "Built-in ImageGen",
+    "references": [
+      "/illustrations/scene-workshop.webp",
+      "/workflow/translation-flow-desktop-en.png"
+    ],
+    "prompt": "Draw one new Hen Local Player spot illustration in exactly the editorial drawing language of these two supplied Hen Local references. Reference one sets the line weights, characters, accent orange and white canvas of the existing spot series; reference two sets how simply electronics and hands are drawn. New scene: a viewer wearing over-ear headphones is seated at left watching a laptop at right. Angle the laptop so the viewer and we can see a simple film frame on its screen: a mountain, a little sun, two short rows of subtitle-like black strokes and a playback timeline with one small orange playhead underneath. Short tabletop line. Friendly dot eyes, solid black hair, white shirt with sparse black dashes. Predominantly black pen on pure white, one or two tiny orange #ff5705 accent strokes. Match the references' easy irregular black contours, sparse framing and simple silhouettes. No words, no lettering, no logo, no device branding, no gradients, no shading. Wide 2:1 standalone illustration, with enough white margin to avoid clipping.",
+    "editPrompt": "Edit the supplied Hen Local Player illustration. Recolor only its orange ink (the small sun and rays on the laptop display, and the played segment and playhead of the playback timeline) to Hen Local neon green #51F91B. Preserve the entire existing black-and-white drawing, exact contour geometry, line weight, proportions, placement, margins, white paper, 2:1 framing and composition. Keep the rest monochrome. No new text or details."
+  }
+}

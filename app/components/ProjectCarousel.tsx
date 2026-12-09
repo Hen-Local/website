@@ -23,7 +23,7 @@ export type ServedProject = {
 export default function ProjectCarousel({ projects }: {
   projects: readonly ServedProject[];
 }) {
-  const t = useTranslations("home");
+  const t = useTranslations("translator");
   const format = useFormatter();
   const sectionRef = useRef<HTMLElement>(null);
   const carouselRef = useRef<HTMLDivElement>(null);

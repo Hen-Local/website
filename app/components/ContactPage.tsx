@@ -1,12 +1,10 @@
 "use client";
 
-/* eslint-disable @next/next/no-img-element -- local static brand assets do not need runtime optimization */
-
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { localizedHref } from "../../i18n/routing";
 import SpotIllustration from "./SpotIllustration";
-import LanguageSwitcher from "./LanguageSwitcher";
+import { SiteHeader } from "./SiteNavigation";
 import { createInquiryPayload, hasSavedInquiry } from "../contact/inquiry";
 import macBeta from "../data/mac-beta.json";
 
@@ -18,7 +16,7 @@ export default function ContactPage() {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error" | "too-long">("idle");
   const t = useTranslations("contact");
   const common = useTranslations("common");
-  const homeHref = localizedHref(locale);
+  const translatorHref = localizedHref(locale, "live-translator");
   const downloadLink = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
@@ -48,20 +46,12 @@ export default function ContactPage() {
   const statusText = status === "error" ? t("error") : status === "too-long" ? t("messageTooLong") : "";
 
   return (
+    <>
+    <SiteHeader page="contact" />
     <main className="contact-page" data-locale={locale}>
-      <header className="contact-header">
-        <a className="brand" href={homeHref} aria-label={t("back")}>
-          <span className="brand-mark" aria-hidden="true"><img src="/logo-mark.png" width="1024" height="1024" alt="" /></span>
-          <span className="brand-copy"><strong>{common("brandName")}</strong><small>{common("productName")}</small></span>
-        </a>
-        <div className="header-actions">
-          <a className="back-link" href={homeHref}>← {t("back")}</a>
-          <LanguageSwitcher page="contact" />
-        </div>
-      </header>
-
       <section className="contact-intro">
         <div>
+          <a className="back-to-projects" href={translatorHref}>← {t("back")}</a>
           <h1 id="survey-title">{status === "success" ? t("success") : t("title")}</h1>
           {status !== "success" && <p>{common("surveyNote")}</p>}
         </div>
@@ -92,5 +82,6 @@ export default function ContactPage() {
         </form>}
       </section>
     </main>
+    </>
   );
 }

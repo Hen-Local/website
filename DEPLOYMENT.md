@@ -75,6 +75,6 @@ and verify the published contact page.
 
 ## Mac beta download
 
-Both homepages link to the survey at `/zh/contact/` or `/en/contact/`. The form shows the Mac download button only after the inquiry service confirms a saved response with HTTP 201 and a receipt ID. The button uses the public ModelScope installer in `app/data/mac-beta.json`. Update its URL and version together when replacing the beta. The public file link can be shared after submission.
+Both language versions of the Live Translator project page link to the survey at `/zh/contact/` or `/en/contact/`. The form shows the Mac download button only after the inquiry service confirms a saved response with HTTP 201 and a receipt ID. The button uses the public ModelScope installer in `app/data/mac-beta.json`. Update its URL and version together when replacing the beta. The public file link can be shared after submission.
 
 The Pages build verifies a small byte range of the installer without downloading the whole file. The paid release is tracked separately in [launch acceptance #48](https://github.com/Hen-Local/Hen-Local-Translator/issues/48).

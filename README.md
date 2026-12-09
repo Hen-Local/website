@@ -1,6 +1,8 @@
 # 很 Local 网站
 
-Marketing website for [很 Local 实时翻译](https://github.com/Hen-Local/Hen-Local-Translator), an offline live translation app for macOS.
+Website for [Hen Local](https://github.com/Hen-Local) and its local-first AI projects: Live Translator, Player, and Meeting Agent.
+
+For the website’s illustration style, colors, typography, and project layouts, see the [Hen Local design guide](./DESIGN.md).
 
 ## Local development
 
@@ -19,7 +21,8 @@ This endpoint is public configuration, not a credential.
 ## Internationalization
 
 Chinese and English use `next-intl`, with statically exported pages at `/zh/`,
-`/en/`, `/zh/contact/`, and `/en/contact/`. These URLs render the correct text,
+`/en/`, their respective `projects/live-translator/`, `projects/player/`, and
+`projects/meeting-agent/` pages, and the Translator beta survey at `contact/`. These URLs render the correct text,
 HTML language, page metadata, canonical URL, and language alternatives before
 JavaScript loads. The locale in the URL is authoritative.
 
@@ -28,7 +31,9 @@ must contain the same keys; translation calls are checked by TypeScript and the
 test suite checks key parity. Event dates, links, and artwork stay in
 `app/data/events.ts`; their translated names, descriptions, and alt text live
 under `events` in the message files. Event dates use locale-aware formatting.
-The workflow illustration also selects localized desktop and mobile assets from
+Project repository and setup links live in `app/data/projects.ts`. Project
+artwork and screenshot sources are recorded in `public/projects/sources.json`.
+The Translator workflow illustration selects localized desktop and mobile assets from
 `public/workflow/`; its example screen intentionally shows bilingual captions.
 
 The shared language switcher preserves the page, anchor, and other query

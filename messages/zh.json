@@ -12,17 +12,14 @@
     "brandName": "很 Local",
     "productName": "实时翻译"
   },
-  "home": {
+  "translator": {
     "previewLabel": "很 Local 实时翻译界面预览",
-    "homeLabel": "很 Local 首页",
-    "navLabel": "主导航",
     "nav": {
       "0": "工作原理",
       "1": "活动案例",
       "2": "数据隐私",
       "3": "适用场景"
     },
-    "edition": "正式版即将上线",
     "hero": {
       "0": "会议实时翻译，",
       "1": "就在你的 Mac 上。"
@@ -109,7 +106,7 @@
     "hardwareAlt": "声卡、USB 麦克风和无线麦克风接入 Mac，再通过 HDMI 或投屏输出双语字幕。"
   },
   "contact": {
-    "back": "返回首页",
+    "back": "返回实时翻译",
     "title": "试用问卷",
     "replyTitle": "系统要求",
     "privacy": "请勿填写会议机密或他人信息，也请勿附上录音或转录。",
@@ -141,7 +138,7 @@
     "1": {
       "name": "GOSIM Shenzhen 2026",
       "detail": "深圳 · 开源技术大会",
-      "scale": "千人大会",
+      "scale": "超过 2,500 人参会",
       "imageAlt": "GOSIM Shenzhen 2026 蓝金色城市剪影宣传主视觉"
     },
     "2": {
@@ -164,9 +161,84 @@
     }
   },
   "seo": {
-    "homeTitle": "很 Local 实时翻译 — Mac 版",
-    "homeDescription": "在 Mac 上实时显示双语字幕并播放译音。正式版即将上线，提交问卷即可免费下载测试版。",
-    "contactTitle": "试用问卷 — 很 Local 实时翻译",
-    "contactDescription": "提交问卷后即可免费下载 Mac 测试版。"
+    "home": {
+      "title": "很 Local · 本地优先的 AI 项目",
+      "description": "面向沟通、影音与日常协作的开源 AI 项目。"
+    },
+    "contact": {
+      "title": "试用问卷 — 很 Local 实时翻译",
+      "description": "提交问卷后即可免费下载 Mac 测试版。"
+    }
+  },
+  "umbrella": {
+    "navigation": "主导航",
+    "projects": "项目",
+    "about": "关于",
+    "eyebrow": "开源 · 本地优先 AI",
+    "headlineFirst": "让智能",
+    "headlineSecond": "留在",
+    "headlineAccent": "本地。",
+    "intro": "面向沟通、影音与日常协作的开源 AI 项目。",
+    "explore": "浏览项目",
+    "ourProjects": "我们的项目",
+    "flagship": "旗舰项目",
+    "liveLabel": "实时翻译",
+    "concepts": "以上为三个项目的概念示意图。",
+    "fieldTitle": "GOSIM 现场的实时翻译",
+    "fieldCopy": "在巴黎与深圳，为开源技术演讲提供现场双语字幕。",
+    "moreEvents": "查看活动案例",
+    "philosophy": "为本地而设计，因开放而共建。",
+    "values": "端侧智能 · 数据隐私 · 开源协作",
+    "aboutCopy": "很 Local 开发在设备上运行的 AI 工具。音频、媒体文件和转录记录都可以留在本机，欢迎在 GitHub 上参与项目开发。",
+    "features": "功能",
+    "repository": "GitHub 仓库",
+    "privateRepo": "GitHub 私有仓库",
+    "technical": "从音频到字幕",
+    "technicalCopy": "Dora 将音频采集、Qwen3-ASR 语音识别和本地翻译模型串联起来。Mac 应用在可调整大小的字幕窗口中并排显示原文与译文。",
+    "translatorShot": "实时翻译界面预览，可选择语言、音频输入和字幕样式。",
+    "screenshots": "应用截图"
+  },
+  "catalog": {
+    "live-translator": {
+      "name": "实时翻译",
+      "title": "很 Local 实时翻译 · Mac 版",
+      "teaser": "实时翻译跨越语言，让沟通不必依赖云端。",
+      "description": "在 Mac 上通过双语字幕和译文播报跟进现场发言，了解工作原理、会议案例并下载测试版。",
+      "explore": "了解实时翻译"
+    },
+    "player": {
+      "name": "播放器",
+      "title": "播放器 · 很 Local",
+      "teaser": "支持本地双语字幕的影音播放器。",
+      "description": "在 Mac 上为影片或录音生成双语字幕，边看边读。",
+      "explore": "了解播放器",
+      "action": "下载 macOS 版",
+      "requirements": "Apple 芯片 · macOS 14 或更高版本",
+      "preview": "播放器在富士山影片上显示日英双语字幕。",
+      "secondPreview": "音频播放界面显示带时间戳的转录记录。",
+      "feature1": "双语同屏",
+      "detail1": "在观看视频时，同时阅读原文和译文。",
+      "feature2": "按字幕定位",
+      "detail2": "在侧栏选择带时间戳的字幕，即可跳转到对应片段。",
+      "feature3": "保存字幕",
+      "detail3": "下载模型后即可离线生成字幕，再次播放时继续使用。"
+    },
+    "meeting-agent": {
+      "name": "会议助手",
+      "title": "会议助手 · 很 Local",
+      "teaser": "为日常会议与协作提供本地 AI 支持。",
+      "description": "实时跟进中英双语讨论，分辨不同发言人，会后审阅纪要草稿。音频处理在会场的 Mac 上完成。",
+      "explore": "了解会议助手",
+      "action": "从源码安装",
+      "requirements": "Apple 芯片 Mac · 源码安装",
+      "preview": "Forum Agent 原版界面的实时双语字幕墙。",
+      "secondPreview": "Forum Agent 原版网页界面的操作控制台。",
+      "feature1": "区分发言人",
+      "detail1": "中英混合转录以匿名标签区分每位发言人。",
+      "feature2": "展示现场字幕",
+      "detail2": "操作员在 Mac 上管理会议，同时将双语字幕投到会场大屏。",
+      "feature3": "审阅会议纪要",
+      "detail3": "对照发言原文审阅讨论要点，再生成会议纪要草稿。"
+    }
   }
 }

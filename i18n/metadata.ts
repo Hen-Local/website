@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
 import { getMessages } from "./messages";
-import { localizedHref, type Locale, type Page } from "./routing";
+import { defaultLocale, localizedHref, type Locale, type Page } from "./routing";
 
 export function pageMetadata(locale: Locale, page: Page = "home"): Metadata {
-  const { seo, common } = getMessages(locale);
-  const title = page === "home" ? seo.homeTitle : seo.contactTitle;
-  const description = page === "home" ? seo.homeDescription : seo.contactDescription;
+  const { seo, common, catalog } = getMessages(locale);
+  const entry = page === "home" || page === "contact" ? seo[page] : catalog[page];
+  const { title, description } = entry;
+  const defaultUrl = page === "home" ? "/" : page === "contact" ? "/contact/" : localizedHref(defaultLocale, page);
   return {
     metadataBase: new URL("https://henlocal.com"),
     title,
     description,
-    applicationName: `${common.brandName} ${common.productName}`,
-    keywords: ["offline translation", "live subtitles", "spoken interpretation", "会议同传", "语音同传", "实时字幕", "macOS translator", "on-device AI", "bilingual subtitles", "很 Local", "很 Local 实时翻译"],
+    applicationName: common.brandName,
     alternates: {
       canonical: localizedHref(locale, page),
-      languages: { "zh-CN": localizedHref("zh", page), en: localizedHref("en", page), "x-default": page === "home" ? "/" : "/contact/" },
+      languages: { "zh-CN": localizedHref("zh", page), en: localizedHref("en", page), "x-default": defaultUrl },
     },
     openGraph: {
       type: "website",

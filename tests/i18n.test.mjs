@@ -9,7 +9,7 @@ const readExport = (path) => readFile(new URL(`../dist/client/${path}index.html`
 
 test("exports the matching desktop and mobile workflow artwork for each language", async () => {
   for (const [locale, suffix] of [["zh", "spaced"], ["en", "en"]]) {
-    const html = await readExport(`${locale}/`);
+    const html = await readExport(`${locale}/projects/live-translator/`);
     for (const format of ["desktop", "mobile"]) {
       const filename = `translation-flow-${format}-${suffix}.png`;
       assert.ok(html.includes(`/workflow/${filename}`), `${locale} must reference its ${format} illustration`);
@@ -26,21 +26,21 @@ test("exports the matching desktop and mobile workflow artwork for each language
 });
 
 test("exports both languages with localized content and SEO before hydration", async () => {
-  for (const [locale, htmlLanguage, title, contactTitle] of [
-    ["zh", "zh-CN", "会议实时翻译", "试用问卷"],
-    ["en", "en", "Live meeting translation", "Beta survey"],
+  for (const [locale, htmlLanguage, titles] of [
+    ["zh", "zh-CN", ["让智能", "试用问卷", "会议实时翻译", "播放器", "会议助手"]],
+    ["en", "en", ["Intelligence", "Beta survey", "Live meeting translation", "Player", "Meeting Agent"]],
   ]) {
-    for (const page of ["", "contact/"]) {
+    for (const [index, page] of ["", "contact/", "projects/live-translator/", "projects/player/", "projects/meeting-agent/"].entries()) {
       const path = `${locale}/${page}`;
       const html = await readExport(path);
       assert.match(html, new RegExp(`<html lang="${htmlLanguage}"`));
       const heading = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1];
-      assert.ok(heading?.includes(page ? contactTitle : title));
+      assert.ok(heading?.includes(titles[index]));
       assert.match(html, new RegExp(`rel="canonical" href="https://henlocal.com/${path}"`));
       assert.match(html, new RegExp(`hrefLang="zh-CN" href="https://henlocal.com/zh/${page}"`, "i"));
       assert.match(html, new RegExp(`hrefLang="en" href="https://henlocal.com/en/${page}"`, "i"));
       assert.match(html, new RegExp(`property="og:locale" content="${locale === "zh" ? "zh_CN" : "en_US"}"`));
-      assert.match(html, new RegExp(`href="/${locale}/${page ? "" : "contact/"}"`));
+      assert.ok(html.includes(`href="/${locale}/projects/live-translator/"`));
       assert.doesNotMatch(html, /id="legacy-locale-redirect"/);
     }
   }
@@ -95,6 +95,18 @@ test("legacy URLs honor explicit language, preference, and browser languages in 
         localStorage: { getItem() { if (entry.blockedStorage) throw new Error("Storage disabled"); return entry.saved; } },
       });
       assert.equal(target, entry.expected);
+    }
+  }
+});
+
+test("old localized Translator bookmarks reach their moved sections", async () => {
+  for (const locale of ["zh", "en"]) {
+    const html = await readExport(locale + "/");
+    const script = html.match(/<script id="static-page-navigation">([\s\S]*?)<\/script>/)[1];
+    for (const hash of ["#product", "#how-it-works", "#why-local", "#use-cases", "#faq"]) {
+      let target;
+      runInNewContext(script, { location: { pathname: "/" + locale + "/", search: "?source=forum", hash, replace(value) { target = value; } } });
+      assert.equal(target, `/${locale}/projects/live-translator/?source=forum${hash}`);
     }
   }
 });

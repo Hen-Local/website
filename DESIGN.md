@@ -1,0 +1,55 @@
+# Hen Local website design guide
+
+Use the Live Translator workflow drawing as the visual reference for Hen Local. Across the homepage, project pages, and beta survey, the recurring elements are black pen lines on white, small strokes of vivid color, and the site's existing sans-serif typography.
+
+![Hen Local workflow reference showing a microphone, local translation on a laptop, and bilingual captions at a talk](public/workflow/translation-flow-desktop-en.png)
+
+## Illustration
+
+Draw a person doing something with the product. Use slightly irregular black contours, solid black hair, dot eyes, and simple hands and devices. A few dashes can suggest fabric or movement. Keep the surrounding paper white. Give each scene one accent color and use it on the detail that explains the action, such as an arrow, caption underline, or playback position.
+
+| Subject | Example in this site | Accent detail |
+| --- | --- | --- |
+| Hen Local | Two people working together at a laptop | Green check marks on their notes |
+| Live Translator | A microphone feeds a laptop that sends captions to a screen | Blue arrows and underlines |
+| Player | A viewer follows a subtitled film on a laptop | Green playback position |
+| Meeting Agent | Two speakers in conversation, with captions behind them | Pink speech marks and caption underline |
+
+Start with the existing drawings in [the illustration library](public/illustrations/). When a new subject needs artwork, give the illustrator the workflow reference and a finished spot drawing at the intended size. For a spot, export a 960 × 480 WebP and render it with `SpotIllustration`. Keep important labels in localized HTML. The workflow diagram has separate English and Chinese drawings and a portrait version for phones.
+
+## Color and surfaces
+
+Use the tokens in [globals.css](app/globals.css). White paper, black text, and fine rules form the page. Keep color close to the action it identifies.
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--paper` / `--ink` | `#FFFFFF` / `#111111` | Page, headings, drawing backgrounds and outlines |
+| `--blue` | `#0003FE` | Live Translator accent, shared Hen Local actions and keyboard focus |
+| `--orange` | `#FF5705` | Shared stripe, illustration and form details |
+| `--pink` | `#FF0073` | Meeting Agent accent |
+| `--green` | `#51F91B` | Player accent, shared illustration details and ready indicators |
+| `--muted` / `--line` | `#746F66` / black at 16% opacity | Captions, requirements and section dividers |
+
+Use the square logo tile and underlined wordmark from the shared header. The top edge carries a 2 px stripe in four equal segments, from left to right in blue, orange, green, and pink.
+
+Use the project accent for its Projects menu swatch, title underline, explore arrow, and primary action. Use white text on blue buttons and ink text on green and pink. Set `data-project` to the project slug on its page, catalog entry, or menu link so descendants inherit `--project-accent` and `--on-project-accent`. Shared Hen Local actions use blue. Secondary actions use the outlined button. Keep project features on white with square edges. Show real screenshots in their original colors, at their native proportions, with a caption and a link to the full image.
+
+## Typography
+
+English pages use the existing self-hosted **Manrope** variable font. Chinese pages use **PingFang SC** where available, followed by Microsoft YaHei, Noto Sans CJK SC, Arial, and the device's sans-serif fallback. Choose the font once on the document body for the locale. Navigation, buttons, captions, and labels inherit it. Hand lettering belongs inside the illustrations. The font comparison route is a separate design tool.
+
+| Role | Existing style | Desktop treatment |
+| --- | --- | --- |
+| Page title | `.hero-title` | 32–46 px, weight 650, with an accent underline for emphasis |
+| Section heading | `.section-title` | 30–42 px, weight 650. Chinese uses 28–40 px and a taller line height |
+| Introduction | `.hero-lede` | 15 px, regular, with a short reading width |
+| Small labels / requirements | `.story-label` / `.requirements` | 11 px, semibold label or regular supporting text |
+| Actions | `.button` / `.project-link` | 12–13 px, weight 600, with visible keyboard focus |
+
+## Project layouts
+
+The homepage gives Live Translator a full-width feature and places Player and Meeting Agent side by side beneath it. At phone widths, stack the projects in reading order. Give each project equal prominence in the Projects menu. The subject of its sketch, its name, and its actual capabilities establish each project's identity.
+
+Use the shared hero, navigation, button styles, and page gutter for project introductions. Place product-specific screenshots and features below the introduction. The Translator page also carries its live caption demonstration, workflow, beta survey link, and full conference showcase. The homepage links to that showcase through a compact GOSIM section.
+
+When reviewing a change, compare the new artwork directly with the reference above. Open both locales at a desktop width and a narrow phone width. Check that long titles wrap, drawings retain their proportions, the Projects menu is keyboard accessible, and the production pages load only the expected font for their locale.
