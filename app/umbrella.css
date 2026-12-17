@@ -29,7 +29,7 @@
 .project-menu[open] .chevron { transform: rotate(225deg); }
 .project-menu::details-content { transition: content-visibility 160ms allow-discrete; }
 .project-menu-list {
-  position: absolute; top: 100%; left: 0; width: 185px; padding: 5px;
+  position: absolute; top: 100%; left: 0; width: max-content; min-width: 185px; padding: 5px;
   background: var(--paper); box-shadow: 0 5px 20px rgb(17 17 17 / 10%);
   opacity: 0; transform: translateY(-4px); pointer-events: none;
   transition: opacity 160ms ease, transform 160ms ease;

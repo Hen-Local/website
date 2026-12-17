@@ -9,11 +9,10 @@
     "downloadBeta": "Download beta",
     "surveyNote": "Submit the survey to download the free Mac beta.",
     "macRequirements": "Apple silicon Mac · macOS 14 or later",
-    "brandName": "Hen Local",
-    "productName": "Live Translator"
+    "brandName": "Hen Local"
   },
   "translator": {
-    "previewLabel": "HEN LOCAL LIVE TRANSLATOR interface preview",
+    "previewLabel": "Hen Local Translator interface preview",
     "nav": {
       "0": "How it works",
       "1": "Events",
@@ -106,7 +105,7 @@
     "hardwareAlt": "An audio interface, USB microphone, or wireless microphone connects to the Mac, with bilingual captions sent to a display over HDMI or screen casting."
   },
   "contact": {
-    "back": "Back to Live Translator",
+    "back": "Back to Hen Local Translator",
     "title": "Beta survey",
     "replyTitle": "System requirements",
     "privacy": "Please leave out confidential details, other people’s information, recordings, and transcripts.",
@@ -166,7 +165,7 @@
       "description": "Open-source AI experiences for communication, media, and everyday collaboration."
     },
     "contact": {
-      "title": "Beta survey — HEN LOCAL Live Translator",
+      "title": "Beta survey — Hen Local Translator",
       "description": "Submit the survey to download the free Mac beta."
     }
   },
@@ -179,12 +178,12 @@
     "headlineSecond": "that stays",
     "headlineAccent": "local.",
     "intro": "Open-source AI experiences for communication, media, and everyday collaboration.",
-    "checkOutTranslator": "Check out Live Translator",
+    "checkOutTranslator": "Check out Hen Local Translator",
     "ourProjects": "Our projects",
     "flagship": "Flagship project",
     "liveLabel": "Live translation",
     "concepts": "Concept illustrations of the three projects.",
-    "fieldTitle": "Live Translator at GOSIM",
+    "fieldTitle": "Hen Local Translator at GOSIM",
     "fieldCopy": "Bilingual captions for open-source talks in Paris and Shenzhen.",
     "moreEvents": "See deployments",
     "philosophy": "Local by design. Open by nature.",
@@ -195,16 +194,16 @@
     "privateRepo": "Private GitHub repository",
     "technical": "From audio to captions",
     "technicalCopy": "Dora connects audio capture, Qwen3-ASR speech recognition, and a local translation model. The Mac app displays the original and translated text together in a resizable subtitle window.",
-    "translatorShot": "Live Translator interface preview with language, audio input, and subtitle controls.",
+    "translatorShot": "Hen Local Translator interface preview with language, audio input, and subtitle controls.",
     "screenshots": "Screenshots"
   },
   "catalog": {
-    "live-translator": {
-      "name": "Live Translator",
-      "title": "Live Translator for Mac · Hen Local",
+    "translator": {
+      "name": "Hen Local Translator",
+      "title": "Hen Local Translator for Mac",
       "teaser": "Real-time translation. Across languages, without relying on the cloud.",
       "description": "Follow live speech with bilingual captions and translated audio on your Mac. Explore the workflow, conference deployments, and free beta.",
-      "explore": "Explore Translator"
+      "explore": "Explore Hen Local Translator"
     },
     "player": {
       "name": "Player",

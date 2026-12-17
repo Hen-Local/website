@@ -11,7 +11,7 @@ export function pageMetadata(locale: Locale, page: Page = "home"): Metadata {
     metadataBase: new URL("https://henlocal.com"),
     title,
     description,
-    applicationName: common.brandName,
+    applicationName: page === "translator" || page === "contact" ? catalog.translator.name : common.brandName,
     alternates: {
       canonical: localizedHref(locale, page),
       languages: { "zh-CN": localizedHref("zh", page), en: localizedHref("en", page), "x-default": defaultUrl },

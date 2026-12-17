@@ -10,6 +10,11 @@ export function generateStaticParams() {
   return locales.flatMap((locale) => projectIds.map((project) => ({ locale, project })));
 }
 
+export async function generateViewport({ params }: RouteProps) {
+  const { project } = await params;
+  return { themeColor: project === "translator" ? "#0003FE" : "#ffffff" };
+}
+
 export async function generateMetadata({ params }: RouteProps) {
   const { locale, project } = await params;
   if (!isLocale(locale) || !isProject(project)) notFound();
@@ -19,5 +24,5 @@ export async function generateMetadata({ params }: RouteProps) {
 export default async function Page({ params }: RouteProps) {
   const { locale, project } = await params;
   if (!isLocale(locale) || !isProject(project)) notFound();
-  return project === "live-translator" ? <TranslatorPage /> : <ProjectPage project={project} />;
+  return project === "translator" ? <TranslatorPage /> : <ProjectPage project={project} />;
 }

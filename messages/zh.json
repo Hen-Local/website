@@ -9,11 +9,10 @@
     "downloadBeta": "下载 beta",
     "surveyNote": "提交问卷后即可免费下载 Mac 测试版。",
     "macRequirements": "Apple 芯片 Mac · macOS 14 或更高版本",
-    "brandName": "很 Local",
-    "productName": "实时翻译"
+    "brandName": "很 Local"
   },
   "translator": {
-    "previewLabel": "很 Local 实时翻译界面预览",
+    "previewLabel": "Hen Local Translator 界面预览",
     "nav": {
       "0": "工作原理",
       "1": "活动案例",
@@ -106,7 +105,7 @@
     "hardwareAlt": "声卡、USB 麦克风和无线麦克风接入 Mac，再通过 HDMI 或投屏输出双语字幕。"
   },
   "contact": {
-    "back": "返回实时翻译",
+    "back": "返回 Hen Local Translator",
     "title": "试用问卷",
     "replyTitle": "系统要求",
     "privacy": "请勿填写会议机密或他人信息，也请勿附上录音或转录。",
@@ -166,7 +165,7 @@
       "description": "面向沟通、影音与日常协作的开源 AI 项目。"
     },
     "contact": {
-      "title": "试用问卷 — 很 Local 实时翻译",
+      "title": "试用问卷 — Hen Local Translator",
       "description": "提交问卷后即可免费下载 Mac 测试版。"
     }
   },
@@ -179,12 +178,12 @@
     "headlineSecond": "留在",
     "headlineAccent": "本地。",
     "intro": "面向沟通、影音与日常协作的开源 AI 项目。",
-    "checkOutTranslator": "了解实时翻译",
+    "checkOutTranslator": "了解 Hen Local Translator",
     "ourProjects": "我们的项目",
     "flagship": "旗舰项目",
     "liveLabel": "实时翻译",
     "concepts": "以上为三个项目的概念示意图。",
-    "fieldTitle": "GOSIM 现场的实时翻译",
+    "fieldTitle": "Hen Local Translator 在 GOSIM 现场",
     "fieldCopy": "在巴黎与深圳，为开源技术演讲提供现场双语字幕。",
     "moreEvents": "查看活动案例",
     "philosophy": "为本地而设计，因开放而共建。",
@@ -195,16 +194,16 @@
     "privateRepo": "GitHub 私有仓库",
     "technical": "从音频到字幕",
     "technicalCopy": "Dora 将音频采集、Qwen3-ASR 语音识别和本地翻译模型串联起来。Mac 应用在可调整大小的字幕窗口中并排显示原文与译文。",
-    "translatorShot": "实时翻译界面预览，可选择语言、音频输入和字幕样式。",
+    "translatorShot": "Hen Local Translator 界面预览，可选择语言、音频输入和字幕样式。",
     "screenshots": "应用截图"
   },
   "catalog": {
-    "live-translator": {
-      "name": "实时翻译",
-      "title": "很 Local 实时翻译 · Mac 版",
+    "translator": {
+      "name": "Hen Local Translator",
+      "title": "Hen Local Translator · Mac 版",
       "teaser": "实时翻译跨越语言，让沟通不必依赖云端。",
       "description": "在 Mac 上通过双语字幕和译文播报跟进现场发言，了解工作原理、会议案例并下载测试版。",
-      "explore": "了解实时翻译"
+      "explore": "了解 Hen Local Translator"
     },
     "player": {
       "name": "播放器",

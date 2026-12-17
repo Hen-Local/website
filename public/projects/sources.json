@@ -15,11 +15,11 @@
   },
   "translator-interface-en.webp": {
     "source": "https://github.com/Hen-Local/Hen-Local-Translator",
-    "description": "Capture of the Translator application’s built-in browser preview."
+    "description": "Hen Local Translator browser preview with the default neon blue theme."
   },
   "translator-interface-zh.webp": {
     "source": "https://github.com/Hen-Local/Hen-Local-Translator",
-    "description": "Capture of the Translator application’s built-in browser preview."
+    "description": "Hen Local Translator browser preview with the default neon blue theme."
   },
   "../illustrations/scene-player.webp": {
     "source": "Built-in ImageGen",

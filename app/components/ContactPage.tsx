@@ -16,7 +16,7 @@ export default function ContactPage() {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error" | "too-long">("idle");
   const t = useTranslations("contact");
   const common = useTranslations("common");
-  const translatorHref = localizedHref(locale, "live-translator");
+  const translatorHref = localizedHref(locale, "translator");
   const downloadLink = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {

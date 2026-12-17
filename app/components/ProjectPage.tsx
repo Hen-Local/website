@@ -18,7 +18,7 @@ const screenshots = {
   ],
 } as const;
 
-export default function ProjectPage({ project }: { project: Exclude<ProjectId, "live-translator"> }) {
+export default function ProjectPage({ project }: { project: Exclude<ProjectId, "translator"> }) {
   const locale = useLocale();
   const t = useTranslations("catalog");
   const common = useTranslations("umbrella");

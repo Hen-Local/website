@@ -9,7 +9,7 @@ const readExport = (path) => readFile(new URL(`../dist/client/${path}index.html`
 
 test("exports the matching desktop and mobile workflow artwork for each language", async () => {
   for (const [locale, suffix] of [["zh", "spaced"], ["en", "en"]]) {
-    const html = await readExport(`${locale}/projects/live-translator/`);
+    const html = await readExport(`${locale}/projects/translator/`);
     for (const format of ["desktop", "mobile"]) {
       const filename = `translation-flow-${format}-${suffix}.png`;
       assert.ok(html.includes(`/workflow/${filename}`), `${locale} must reference its ${format} illustration`);
@@ -30,7 +30,7 @@ test("exports both languages with localized content and SEO before hydration", a
     ["zh", "zh-CN", ["让智能", "试用问卷", "会议实时翻译", "播放器", "会议助手"]],
     ["en", "en", ["Intelligence", "Beta survey", "Live meeting translation", "Player", "Meeting Agent"]],
   ]) {
-    for (const [index, page] of ["", "contact/", "projects/live-translator/", "projects/player/", "projects/meeting-agent/"].entries()) {
+    for (const [index, page] of ["", "contact/", "projects/translator/", "projects/player/", "projects/meeting-agent/"].entries()) {
       const path = `${locale}/${page}`;
       const html = await readExport(path);
       assert.match(html, new RegExp(`<html lang="${htmlLanguage}"`));
@@ -40,7 +40,7 @@ test("exports both languages with localized content and SEO before hydration", a
       assert.match(html, new RegExp(`hrefLang="zh-CN" href="https://henlocal.com/zh/${page}"`, "i"));
       assert.match(html, new RegExp(`hrefLang="en" href="https://henlocal.com/en/${page}"`, "i"));
       assert.match(html, new RegExp(`property="og:locale" content="${locale === "zh" ? "zh_CN" : "en_US"}"`));
-      assert.ok(html.includes(`href="/${locale}/projects/live-translator/"`));
+      assert.ok(html.includes(`href="/${locale}/projects/translator/"`));
       assert.doesNotMatch(html, /id="legacy-locale-redirect"/);
     }
   }
@@ -106,7 +106,21 @@ test("old localized Translator bookmarks reach their moved sections", async () =
     for (const hash of ["#product", "#how-it-works", "#why-local", "#use-cases", "#faq"]) {
       let target;
       runInNewContext(script, { location: { pathname: "/" + locale + "/", search: "?source=forum", hash, replace(value) { target = value; } } });
-      assert.equal(target, `/${locale}/projects/live-translator/?source=forum${hash}`);
+      assert.equal(target, `/${locale}/projects/translator/?source=forum${hash}`);
     }
+  }
+});
+
+test("previous project URLs keep the locale, query and section when redirected", async () => {
+  for (const locale of ["zh", "en"]) {
+    const html = await readExport(`${locale}/projects/live-translator/`);
+    const destination = `/${locale}/projects/translator/`;
+    assert.ok(html.includes(`rel="canonical" href="https://henlocal.com${destination}"`));
+    assert.ok(html.includes(`href="${destination}">Hen Local Translator</a>`));
+    const script = html.match(/<script id="translator-redirect">([\s\S]*?)<\/script>/)?.[1];
+    assert.ok(script);
+    let target;
+    runInNewContext(script, { location: { search: "?source=forum", hash: "#projects", replace(value) { target = value; } } });
+    assert.equal(target, destination + "?source=forum#projects");
   }
 });

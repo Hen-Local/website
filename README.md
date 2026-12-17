@@ -1,6 +1,6 @@
 # 很 Local 网站
 
-Website for [Hen Local](https://github.com/Hen-Local) and its local-first AI projects: Live Translator, Player, and Meeting Agent.
+The [Hen Local](https://github.com/Hen-Local) website features Hen Local Translator, Player, and Meeting Agent.
 
 For the website’s illustration style, colors, typography, and project layouts, see the [Hen Local design guide](./DESIGN.md).
 
@@ -21,10 +21,12 @@ This endpoint is public configuration, not a credential.
 ## Internationalization
 
 Chinese and English use `next-intl`, with statically exported pages at `/zh/`,
-`/en/`, their respective `projects/live-translator/`, `projects/player/`, and
-`projects/meeting-agent/` pages, and the Translator beta survey at `contact/`. These URLs render the correct text,
+`/en/`, their respective `projects/translator/`, `projects/player/`, and
+`projects/meeting-agent/` pages, and the Hen Local Translator beta survey at `contact/`. These URLs render the correct text,
 HTML language, page metadata, canonical URL, and language alternatives before
 JavaScript loads. The locale in the URL is authoritative.
+Older links to the translator project redirect to `projects/translator/` in the
+same language and preserve query parameters and section anchors.
 
 Edit translated UI text in `messages/zh.json` and `messages/en.json`. Both files
 must contain the same keys; translation calls are checked by TypeScript and the
@@ -33,7 +35,7 @@ test suite checks key parity. Event dates, links, and artwork stay in
 under `events` in the message files. Event dates use locale-aware formatting.
 Project repository and setup links live in `app/data/projects.ts`. Project
 artwork and screenshot sources are recorded in `public/projects/sources.json`.
-The Translator workflow illustration selects localized desktop and mobile assets from
+The Hen Local Translator workflow illustration selects localized desktop and mobile assets from
 `public/workflow/`; its example screen intentionally shows bilingual captions.
 
 The shared language switcher preserves the page, anchor, and other query

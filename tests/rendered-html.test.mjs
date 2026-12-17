@@ -3,10 +3,10 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
 
-test("preserves the original Live Translator page and conference showcases", async () => {
-  const html = await readFile(new URL("../dist/client/zh/projects/live-translator/index.html", import.meta.url), "utf8");
+test("preserves the Hen Local Translator page and conference showcases", async () => {
+  const html = await readFile(new URL("../dist/client/zh/projects/translator/index.html", import.meta.url), "utf8");
 
-  assert.match(html, /很 Local 实时翻译/);
+  assert.match(html, /Hen Local Translator/);
   assert.match(html, /很 Local/);
   assert.match(html, /会议实时翻译/);
   assert.match(html, /就在你的 Mac 上/);
@@ -93,8 +93,14 @@ test("keeps same-document history out of the static host's RSC navigation loop",
 test("both Translator pages link to the survey and keep the installer behind submission", async () => {
   for (const locale of ["zh", "en"]) {
     const page = (path) => readFile(new URL(`../dist/client/${locale}/${path}index.html`, import.meta.url), "utf8");
-    const home = await page("projects/live-translator/");
+    const home = await page("projects/translator/");
     const form = await page("contact/");
+    assert.match(home, /<meta name="theme-color" content="#0003fe"/i);
+    assert.match(home, /<strong>Hen Local Translator<\/strong>/);
+    for (const html of [home, form]) {
+      assert.match(html, /<title>[^<]*Hen Local Translator/);
+      assert.doesNotMatch(html, /live\s+translator|Hen Local Hen Local/i);
+    }
     const path = `href="/${locale}/contact/"`;
     for (const section of ['section class="hero"', 'section class="access-section"']) {
       const start = home.indexOf(`<${section}`);
@@ -116,7 +122,7 @@ test("both Translator pages link to the survey and keep the installer behind sub
 test("the catalog and dedicated pages expose the verified project destinations before hydration", async () => {
   const org = "https://github.com/Hen-Local";
   const destinations = {
-    "live-translator": { repo: "Hen-Local-Translator", action: "contact/" },
+    translator: { repo: "Hen-Local-Translator", action: "contact/" },
     player: { repo: "Hen-Local-Player", action: org + "/Hen-Local-Player/releases/latest" },
     "meeting-agent": { repo: "Hen-Local-Meeting-Agent", action: org + "/Hen-Local-Meeting-Agent#quickstart" },
   };
@@ -125,8 +131,8 @@ test("the catalog and dedicated pages expose the verified project destinations b
     const home = await readPage("");
     const hero = home.match(/<main\b[^>]*>\s*(<section\b[\s\S]*?<\/section>)/)?.[1];
     const heroLinks = [...hero.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]*)/g)];
-    assert.deepEqual(heroLinks.map(([, href]) => href), [`/${locale}/projects/live-translator/`, org]);
-    assert.equal(heroLinks[0][2].trim(), locale === "en" ? "Check out Live Translator" : "了解实时翻译");
+    assert.deepEqual(heroLinks.map(([, href]) => href), [`/${locale}/projects/translator/`, org]);
+    assert.equal(heroLinks[0][2].trim(), locale === "en" ? "Check out Hen Local Translator" : "了解 Hen Local Translator");
     assert.match(home, /id="about"/);
     const menu = home.match(/<details[^>]*class="project-menu"[\s\S]*?<\/details>/)?.[0];
     const catalog = home.match(/<section id="projects"[\s\S]*?<\/section>/)?.[0];
@@ -142,11 +148,11 @@ test("the catalog and dedicated pages expose the verified project destinations b
       assert.match(card[2], /<img\b/);
       const project = await readPage(path);
       assert.ok(project.includes(`href="${org}/${repo}"`));
-      assert.ok(project.includes(`href="${id === "live-translator" ? "/" + locale + "/" : ""}${action}"`));
+      assert.ok(project.includes(`href="${id === "translator" ? "/" + locale + "/" : ""}${action}"`));
       const screenshots = [...project.matchAll(/<img[^>]* src="(\/projects\/[^"]+)"/g)];
       assert.ok(screenshots.length > 0);
       for (const [, src] of screenshots) await readFile(new URL("../dist/client" + src, import.meta.url));
     }
-    assert.ok(home.includes(`href="/${locale}/projects/live-translator/#projects"`));
+    assert.ok(home.includes(`href="/${locale}/projects/translator/#projects"`));
   }
 });

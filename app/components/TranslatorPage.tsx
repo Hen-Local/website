@@ -22,6 +22,7 @@ export default function TranslatorPage() {
   const t = useTranslations("translator");
   const umbrella = useTranslations("umbrella");
   const common = useTranslations("common");
+  const product = useTranslations("catalog.translator");
   const eventT = useTranslations("events");
   const translatorMessages = useMessages().translator;
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
@@ -38,17 +39,17 @@ export default function TranslatorPage() {
 
   return (
     <>
-    <SiteHeader page="live-translator" />
-    <main id="top" data-locale={locale} data-project="live-translator">
+    <SiteHeader page="translator" />
+    <main id="top" data-locale={locale} data-project="translator">
       <section className="hero" id="product" aria-labelledby="product-title">
         <div className="hero-copy">
-          <div className="eyebrow-row"><span className="pill"><i /> {common("productName")}</span></div>
+          <div className="eyebrow-row"><span className="pill"><i /> {product("name")}</span></div>
           <h1 className="hero-title" id="product-title">{t("hero.0")}<br /><em>{t("hero.1")}</em></h1>
           <p className="hero-lede">{t("lede")}</p>
           <p className="beta-invite">{common("surveyNote")}</p>
           <div className="hero-actions">
             <a className="button button-primary" href={contactHref}>{common("downloadBeta")}</a>
-            <a className="button button-light" href={catalog["live-translator"].repository}>{umbrella("privateRepo")} <ExternalArrow /></a>
+            <a className="button button-light" href={catalog.translator.repository}>{umbrella("privateRepo")} <ExternalArrow /></a>
           </div>
           <p className="requirements">{common("macRequirements")}</p>
         </div>
@@ -57,7 +58,7 @@ export default function TranslatorPage() {
           <div className="stage-accent" />
           <div className="app-window">
             <div className="window-bar">
-              <div className="window-brand"><img src="/logo-mark.png" width="1024" height="1024" alt="" /><div><strong>{common("brandName")}</strong><span>{common("productName")}</span></div></div>
+              <div className="window-brand"><span className="window-logo" aria-hidden="true" /><strong>{product("name")}</strong></div>
               <span className="ready"><i /> {t("app.ready")}</span>
             </div>
             <div className="route-label">{t("app.route")}</div>
@@ -74,7 +75,7 @@ export default function TranslatorPage() {
         </div>
       </section>
 
-      <nav className="translator-sections" aria-label={common("productName")}>
+      <nav className="translator-sections" aria-label={product("name")}>
         {nav.map((label, i) => <a key={label} href={navHrefs[i]}>{label}</a>)}
       </nav>
       <section className="workflow-section" id="how-it-works" aria-labelledby="workflow-title">
@@ -86,7 +87,7 @@ export default function TranslatorPage() {
 
       <section className="translator-architecture">
         <div><h2 className="section-title">{umbrella("technical")}</h2><p className="hero-lede">{umbrella("technicalCopy")}</p></div>
-        <figure><a href={screenshot}><img src={screenshot} width="1167" height="1000" alt={umbrella("translatorShot")} loading="lazy" /></a><figcaption>{umbrella("translatorShot")}</figcaption></figure>
+        <figure><a href={screenshot}><img src={screenshot} width="1530" height="1020" alt={umbrella("translatorShot")} loading="lazy" /></a><figcaption>{umbrella("translatorShot")}</figcaption></figure>
       </section>
       <ProjectCarousel projects={projects} />
 

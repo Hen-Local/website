@@ -7,7 +7,7 @@ function staticNavigationScript(locale: Locale) {
   return `(() => {
   const oldSections = ["#product", "#how-it-works", "#why-local", "#use-cases", "#faq"];
   if ([${JSON.stringify(home)}, ${JSON.stringify(home.slice(0, -1))}].includes(location.pathname) && oldSections.includes(location.hash)) {
-    location.replace(${JSON.stringify(localizedHref(locale, "live-translator"))} + location.search + location.hash);
+    location.replace(${JSON.stringify(localizedHref(locale, "translator"))} + location.search + location.hash);
     return;
   }
   const pageUrl = location.pathname + location.search;

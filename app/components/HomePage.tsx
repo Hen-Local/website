@@ -24,7 +24,7 @@ export default function HomePage() {
           <h1 className="hero-title">{t("headlineFirst")}<br /><em>{t("headlineSecond")}{locale === "en" && " "}{t("headlineAccent")}</em></h1>
           <p className="hero-lede">{t("intro")}</p>
           <div className="hero-actions">
-            <a className="button button-primary" href={localizedHref(locale, "live-translator")}>{t("checkOutTranslator")} <span aria-hidden="true">→</span></a>
+            <a className="button button-primary" href={localizedHref(locale, "translator")}>{t("checkOutTranslator")} <span aria-hidden="true">→</span></a>
             <a className="button button-light" href={organizationUrl}>GitHub <ExternalArrow /></a>
           </div>
         </div>
@@ -35,7 +35,7 @@ export default function HomePage() {
         <h2 className="section-title" id="catalog-title">{t("ourProjects")}</h2>
         <div className="catalog-grid">
           {projectIds.map((id) => {
-            const flagship = id === "live-translator";
+            const flagship = id === "translator";
             return <a key={id} className={flagship ? "catalog-card catalog-flagship" : "catalog-card"}
               data-project={id} href={localizedHref(locale, id)} aria-labelledby={`explore-${id}`}>
               <div>
@@ -64,7 +64,7 @@ export default function HomePage() {
         <div>
           <h2 className="section-title" id="field-title">{t("fieldTitle")}</h2>
           <p className="hero-lede">{t("fieldCopy")}</p>
-          <a className="project-link" href={localizedHref(locale, "live-translator", "", "#projects")}>{t("moreEvents")} <span aria-hidden="true">→</span></a>
+          <a className="project-link" href={localizedHref(locale, "translator", "", "#projects")}>{t("moreEvents")} <span aria-hidden="true">→</span></a>
         </div>
         {events.filter(({ artwork }) => artwork.startsWith("gosim-")).map((item) => <a className="field-event" key={item.id} href={item.website}>
           <img src={item.image} alt="" width="420" height="200" loading="lazy" />

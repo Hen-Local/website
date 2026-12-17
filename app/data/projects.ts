@@ -1,7 +1,7 @@
 export const organizationUrl = "https://github.com/Hen-Local";
 
 export const projects = {
-  "live-translator": {
+  translator: {
     repository: organizationUrl + "/Hen-Local-Translator",
   },
   player: {

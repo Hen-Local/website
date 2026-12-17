@@ -2,7 +2,7 @@ export const locales = ["zh", "en"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "zh";
 export const localeStorageKey = "hen-local-locale";
-export const projectIds = ["live-translator", "player", "meeting-agent"] as const;
+export const projectIds = ["translator", "player", "meeting-agent"] as const;
 export type ProjectId = (typeof projectIds)[number];
 export type Page = "home" | "contact" | ProjectId;
 

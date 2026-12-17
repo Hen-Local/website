@@ -1,6 +1,6 @@
 # Hen Local website design guide
 
-Use the Live Translator workflow drawing as the visual reference for Hen Local. Across the homepage, project pages, and beta survey, the recurring elements are black pen lines on white, small strokes of vivid color, and the site's existing sans-serif typography.
+Use the Hen Local Translator workflow drawing as the visual reference for Hen Local. Across the homepage, project pages, and beta survey, the recurring elements are black pen lines on white, small strokes of vivid color, and the site's existing sans-serif typography.
 
 ![Hen Local workflow reference showing a microphone, local translation on a laptop, and bilingual captions at a talk](public/workflow/translation-flow-desktop-en.png)
 
@@ -11,7 +11,7 @@ Draw a person doing something with the product. Use slightly irregular black con
 | Subject | Example in this site | Accent detail |
 | --- | --- | --- |
 | Hen Local | Two people working together at a laptop | Green check marks on their notes |
-| Live Translator | A microphone feeds a laptop that sends captions to a screen | Blue arrows and underlines |
+| Hen Local Translator | A microphone feeds a laptop that sends captions to a screen | Blue arrows and underlines |
 | Player | A viewer follows a subtitled film on a laptop | Green playback position |
 | Meeting Agent | Two speakers in conversation, with captions behind them | Pink speech marks and caption underline |
 
@@ -24,7 +24,7 @@ Use the tokens in [globals.css](app/globals.css). White paper, black text, and f
 | Token | Value | Use |
 | --- | --- | --- |
 | `--paper` / `--ink` | `#FFFFFF` / `#111111` | Page, headings, drawing backgrounds and outlines |
-| `--blue` | `#0003FE` | Live Translator accent, shared Hen Local actions and keyboard focus |
+| `--blue` | `#0003FE` | Hen Local Translator default accent (neon blue), shared Hen Local actions and keyboard focus |
 | `--orange` | `#FF5705` | Shared stripe, illustration and form details |
 | `--pink` | `#FF0073` | Meeting Agent accent |
 | `--green` | `#51F91B` | Player accent, shared illustration details and ready indicators |
@@ -50,10 +50,10 @@ English pages use the existing self-hosted **Manrope** variable font. Chinese pa
 
 ## Project layouts
 
-The homepage hero links directly to Live Translator. The catalog gives it a full-width feature and places Player and Meeting Agent side by side beneath it. At phone widths, stack the projects in reading order. Give each project equal prominence in the Projects menu.
+The homepage hero links directly to Hen Local Translator. The catalog gives it a full-width feature and places Player and Meeting Agent side by side beneath it. At phone widths, stack the projects in reading order. Give each project equal prominence in the Projects menu.
 
 Each catalog card is a single link that includes the sketch, title, and action. Separate cards with white space and a pale tint of the project color. Keep card titles in plain ink. On hover or keyboard focus, deepen the tint and move the action arrow slightly to the right. Keyboard focus also outlines the full card. With reduced motion enabled, use the color and focus cues alone.
 
-Use the shared hero, navigation, button styles, and page gutter for project introductions. Place product-specific screenshots and features below the introduction. The Translator page also carries its live caption demonstration, workflow, beta survey link, and full conference showcase. The homepage links to that showcase through a compact GOSIM section.
+Use the shared hero, navigation, button styles, and page gutter for project introductions. Place product-specific screenshots and features below the introduction. The Hen Local Translator page also carries its live caption demonstration, workflow, beta survey link, and full conference showcase. The homepage links to that showcase through a compact GOSIM section.
 
 When reviewing a change, compare the new artwork directly with the reference above. Open both locales at a desktop width and a narrow phone width. Check that long titles wrap, drawings retain their proportions, the Projects menu is keyboard accessible, and the production pages load only the expected font for their locale.
