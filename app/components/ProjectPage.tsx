@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { localizedHref, type ProjectId } from "../../i18n/routing";
 import { projects } from "../data/projects";
 import { ExternalArrow, SiteFooter, SiteHeader } from "./SiteNavigation";
+import ProjectHeading from "./ProjectHeading";
 import SpotIllustration from "./SpotIllustration";
 
 const screenshots = {
@@ -26,10 +27,9 @@ export default function ProjectPage({ project }: { project: Exclude<ProjectId, "
   return <>
     <SiteHeader page={project} />
     <main data-locale={locale} data-project={project}>
-      <section className="hero sketch-hero">
+      <section className="hero sketch-hero" aria-labelledby="product-title">
         <div className="hero-copy">
-          <a className="back-to-projects" href={localizedHref(locale, "home", "", "#projects")}>← {common("ourProjects")}</a>
-          <h1 className="hero-title"><em>{t(`${project}.name`)}</em></h1>
+          <ProjectHeading project={project} />
           <p className="hero-lede">{t(`${project}.description`)}</p>
           <div className="hero-actions">
             <a className="button button-primary" href={links.getStarted}>{t(`${project}.action`)} <ExternalArrow /></a>
@@ -52,6 +52,7 @@ export default function ProjectPage({ project }: { project: Exclude<ProjectId, "
           <a href={`/projects/${file}`}><img src={`/projects/${file}`} alt={t(`${project}.${caption}`)} width={width} height={height} loading="lazy" /></a>
           <figcaption>{t(`${project}.${caption}`)}</figcaption>
         </figure>)}</div>
+        <a className="back-to-projects" href={localizedHref(locale, "home", "", "#projects")}>← {common("ourProjects")}</a>
       </section>
     </main>
     <SiteFooter />

@@ -20,10 +20,6 @@
       "2": "Privacy",
       "3": "Use cases"
     },
-    "hero": {
-      "0": "Live meeting translation",
-      "1": "on your Mac."
-    },
     "lede": "Choose a pair from 23 languages. When speakers switch languages, the translation direction changes automatically. Speech recognition and translation run on your Mac.",
     "projectGalleryLabel": "Events",
     "projectPrevious": "Previous events",
@@ -116,7 +112,7 @@
       },
       "settings": {
         "title": "Settings",
-        "alt": "Version 1.3.0 settings with General, Translation, Audio, Subtitles and Account."
+        "alt": "Settings with General, Translation, Audio, Subtitles and Account."
       }
     }
   },
@@ -204,8 +200,8 @@
     "flagship": "Flagship project",
     "liveLabel": "Live translation",
     "concepts": "Concept illustrations of the three projects.",
-    "fieldTitle": "Hen Local Translator at GOSIM",
-    "fieldCopy": "Bilingual captions for open-source talks in Paris and Shenzhen.",
+    "fieldTitle": "Live captions on the big screen",
+    "fieldCopy": "At GOSIM Shenzhen and AGIC Shenzhen AI Expo, Hen Local Translator displayed each talk in the original language alongside its translation.",
     "moreEvents": "See deployments",
     "philosophy": "Local by design. Open by nature.",
     "values": "On-device intelligence · Privacy · Open source",
@@ -221,6 +217,8 @@
     "translator": {
       "name": "Hen Local Translator",
       "title": "Hen Local Translator for Mac",
+      "headline": "Live translation",
+      "highlight": "on your Mac.",
       "teaser": "Follow conversations in 23 languages with bilingual captions that switch direction as speakers change languages.",
       "description": "Hen Local Translator 1.3.0 brings one-way, automatic two-way and multilingual translation to your Mac. Get live captions in 23 languages, free without signing in.",
       "explore": "Explore Hen Local Translator"
@@ -228,6 +226,8 @@
     "player": {
       "name": "Player",
       "title": "Player · Hen Local",
+      "headline": "Bilingual subtitles",
+      "highlight": "for video and audio.",
       "teaser": "A local-first media playback experience.",
       "description": "Watch a film or listen to a recording with bilingual subtitles generated on your Mac.",
       "explore": "Explore Player",
@@ -245,6 +245,8 @@
     "meeting-agent": {
       "name": "Meeting Agent",
       "title": "Meeting Agent · Hen Local",
+      "headline": "Live captions now,",
+      "highlight": "minutes to review later.",
       "teaser": "Local-first AI for everyday meetings and collaboration.",
       "description": "Follow a Chinese–English discussion live, see who spoke, and review a draft of the meeting minutes. Audio processing runs on the room’s Mac.",
       "explore": "Explore Agent",

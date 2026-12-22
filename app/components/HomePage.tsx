@@ -4,7 +4,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { localizedHref, projectIds } from "../../i18n/routing";
 import { organizationUrl, projects } from "../data/projects";
-import { events } from "../data/events";
+import { featuredEvents } from "../data/events";
 import { SiteHeader, SiteFooter, ExternalArrow } from "./SiteNavigation";
 import SpotIllustration from "./SpotIllustration";
 import WorkflowDiagram from "./WorkflowDiagram";
@@ -66,10 +66,13 @@ export default function HomePage() {
           <p className="hero-lede">{t("fieldCopy")}</p>
           <a className="project-link" href={localizedHref(locale, "translator", "", "#projects")}>{t("moreEvents")} <span aria-hidden="true">→</span></a>
         </div>
-        {events.filter(({ artwork }) => artwork.startsWith("gosim-")).map((item) => <a className="field-event" key={item.id} href={item.website}>
-          <img src={item.image} alt="" width="420" height="200" loading="lazy" />
-          <span>{event(`${item.id}.name`)} <ExternalArrow /></span>
-        </a>)}
+        <div className="field-events">
+          {featuredEvents.map((item) => <a className="field-event" key={item.id} href={item.website}
+            style={{ flexGrow: item.width / item.height }}>
+            <img src={item.image} alt="" width={item.width} height={item.height} loading="lazy" />
+            <span>{event(`${item.id}.name`)} <ExternalArrow /></span>
+          </a>)}
+        </div>
       </section>
 
       <section id="about" className="philosophy">

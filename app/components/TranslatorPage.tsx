@@ -8,6 +8,7 @@ import { localizedHref } from "../../i18n/routing";
 import type { Messages } from "../../i18n/messages";
 import { events } from "../data/events";
 import ProjectCarousel from "./ProjectCarousel";
+import ProjectHeading from "./ProjectHeading";
 import WorkflowDiagram from "./WorkflowDiagram";
 import SpotIllustration from "./SpotIllustration";
 import { SiteHeader, SiteFooter } from "./SiteNavigation";
@@ -49,12 +50,7 @@ export default function TranslatorPage() {
     <main id="top" data-locale={locale} data-project="translator">
       <section className="hero" id="product" aria-labelledby="product-title">
         <div className="hero-copy">
-          <div className="translator-brand">
-            <img src="/projects/translator-icon.png" width="48" height="48" alt="" />
-            <strong>{product("name")}</strong>
-            <span>1.3.0</span>
-          </div>
-          <h1 className="hero-title" id="product-title">{t("hero.0")}<br /><em>{t("hero.1")}</em></h1>
+          <ProjectHeading project="translator" />
           <p className="hero-lede">{t("lede")}</p>
           <div className="hero-actions">
             <a className="button button-primary" href={contactHref}>{common("contactAction")} <span aria-hidden="true">→</span></a>
@@ -62,7 +58,7 @@ export default function TranslatorPage() {
           </div>
           <p className="requirements">
             {common("macRequirements")}<br />
-            {common("availability")} <a href={contactHref + "#mac-installer"}>{common("installerLink")}</a>
+            <a href={contactHref + "#mac-installer"}>{common("installerLink")}</a>
           </p>
         </div>
 

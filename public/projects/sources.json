@@ -54,6 +54,14 @@
     "source": "Hen Local Translator v1.3.0",
     "description": "Side-by-side captions with sample dialogue · zh. WebKit capture of the release UI in preview mode with a simulated macOS window frame."
   },
+  "translator-mark.svg": {
+    "source": "Hen-Local-Translator/output/translator-logos/E-variants/sources/E2.icon/Assets",
+    "description": "Print and Ligature symbols from the blue Translator icon, used as a CSS mask on white."
+  },
+  "player-controls.svg": {
+    "source": "Hen-Local-Player/app/icons/AppIcon.icon/Assets",
+    "description": "PlayPause, Remaining, Elapsed and Playhead symbols. The website pairs these controls with /logo-mark.png in green and uses the mark alone in pink for Meeting Agent."
+  },
   "translator-icon.png": {
     "source": "Hen Local Translator v1.3.0",
     "description": "E2 app icon, default blue appearance."

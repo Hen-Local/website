@@ -27,8 +27,8 @@ test("exports the matching desktop and mobile workflow artwork for each language
 
 test("exports both languages with localized content and SEO before hydration", async () => {
   for (const [locale, htmlLanguage, titles] of [
-    ["zh", "zh-CN", ["让智能", "使用咨询", "会议实时翻译", "播放器", "会议助手"]],
-    ["en", "en", ["Intelligence", "Talk to us about your setup", "Live meeting translation", "Player", "Meeting Agent"]],
+    ["zh", "zh-CN", ["让智能", "使用咨询", "实时翻译", "看视频，听录音", "开会时看字幕"]],
+    ["en", "en", ["Intelligence", "Talk to us about your setup", "Live translation", "Bilingual subtitles", "Live captions now"]],
   ]) {
     for (const [index, page] of ["", "contact/", "projects/translator/", "projects/player/", "projects/meeting-agent/"].entries()) {
       const path = `${locale}/${page}`;

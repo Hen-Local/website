@@ -20,10 +20,6 @@
       "2": "数据隐私",
       "3": "适用场景"
     },
-    "hero": {
-      "0": "会议实时翻译，",
-      "1": "就在你的 Mac 上。"
-    },
     "lede": "支持 23 种语言。选好两种语言后，翻译方向随发言自动切换。语音识别和翻译都在 Mac 上完成。",
     "projectGalleryLabel": "活动案例",
     "projectPrevious": "查看前面的活动",
@@ -116,7 +112,7 @@
       },
       "settings": {
         "title": "设置",
-        "alt": "1.3.0 的设置页，包含通用、翻译、音频、字幕和底部的账户入口。"
+        "alt": "设置页包含通用、翻译、音频、字幕和底部的账户入口。"
       }
     }
   },
@@ -204,8 +200,8 @@
     "flagship": "旗舰项目",
     "liveLabel": "实时翻译",
     "concepts": "以上为三个项目的概念示意图。",
-    "fieldTitle": "很 Local 本地翻译在 GOSIM 现场",
-    "fieldCopy": "在巴黎与深圳，为开源技术演讲提供现场双语字幕。",
+    "fieldTitle": "会场里的双语字幕",
+    "fieldCopy": "很 Local 本地翻译为 GOSIM 深圳大会和 AGIC 深圳通用人工智能展提供实时双语字幕。",
     "moreEvents": "查看活动案例",
     "philosophy": "为本地而设计，因开放而共建。",
     "values": "端侧智能 · 数据隐私 · 开源协作",
@@ -221,16 +217,20 @@
     "translator": {
       "name": "很 Local 本地翻译",
       "title": "很 Local 本地翻译 · Mac 版",
+      "headline": "实时翻译",
+      "highlight": "在你的 Mac 上",
       "teaser": "支持 23 种语言，发言人切换语言时，双语字幕自动跟上。",
       "description": "很 Local 本地翻译 1.3.0 支持 23 种语言，在 Mac 上提供单向翻译、双向自动翻译和多语言实时字幕。免费使用，无需登录。",
       "explore": "了解很 Local 本地翻译"
     },
     "player": {
-      "name": "播放器",
-      "title": "播放器 · 很 Local",
+      "name": "很 Local 播放器",
+      "title": "很 Local 播放器 · Mac 版",
+      "headline": "看视频，听录音",
+      "highlight": "都有双语字幕",
       "teaser": "支持本地双语字幕的影音播放器。",
-      "description": "在 Mac 上为影片或录音生成双语字幕，边看边读。",
-      "explore": "了解播放器",
+      "description": "在 Mac 上生成字幕，原文和译文同屏显示。点一下侧栏里的任意一句，就能回到对应的片段。",
+      "explore": "了解很 Local 播放器",
       "action": "下载 macOS 版",
       "requirements": "Apple 芯片 · macOS 14 或更高版本",
       "preview": "播放器在富士山影片上显示日英双语字幕。",
@@ -243,11 +243,13 @@
       "detail3": "下载模型后即可离线生成字幕，再次播放时继续使用。"
     },
     "meeting-agent": {
-      "name": "会议助手",
-      "title": "会议助手 · 很 Local",
+      "name": "很 Local 会议助手",
+      "title": "很 Local 会议助手",
+      "headline": "开会时看字幕",
+      "highlight": "会后核对纪要",
       "teaser": "为日常会议与协作提供本地 AI 支持。",
       "description": "实时跟进中英双语讨论，分辨不同发言人，会后审阅纪要草稿。音频处理在会场的 Mac 上完成。",
-      "explore": "了解会议助手",
+      "explore": "了解很 Local 会议助手",
       "action": "从源码安装",
       "requirements": "Apple 芯片 Mac · 源码安装",
       "preview": "Forum Agent 原版界面的实时双语字幕墙。",

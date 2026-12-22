@@ -19,7 +19,7 @@ Start with the existing drawings in [the illustration library](public/illustrati
 
 ## Color and surfaces
 
-Use the tokens in [globals.css](app/globals.css). White paper, black text, and fine rules form the page. Keep color close to the action it identifies.
+Use the tokens in [globals.css](app/globals.css). Separate major page sections with a single full-width 1 px rule in `--line`. Use white space between cards, features and illustrations within each section. Fine rules also separate navigation and individual FAQ rows. Keep color close to the action it identifies.
 
 | Token | Value | Use |
 | --- | --- | --- |
@@ -54,6 +54,8 @@ The homepage hero links directly to Hen Local Translator. The catalog gives it a
 
 Each catalog card is a single link that includes the sketch, title, and action. Separate cards with white space and a pale tint of the project color. Keep card titles in plain ink. On hover or keyboard focus, deepen the tint and move the action arrow slightly to the right. Keyboard focus also outlines the full card. With reduced motion enabled, use the color and focus cues alone.
 
-Use the shared hero, navigation, button styles, and page gutter for project introductions. Place product-specific screenshots and features below the introduction. The Hen Local Translator page also carries its live caption demonstration, workflow, inquiry form link, and full conference showcase. The homepage links to that showcase through a compact GOSIM section.
+Use `ProjectHeading` for the white glass icon, product name and two-line headline on every project page. Use the blue translation mark, green footprints with playback controls, or pink footprints. Keep the highlights inside the icon. Use the full Chinese names 很 Local 本地翻译, 很 Local 播放器 and 很 Local 会议助手 across navigation and catalog cards.
+
+Place product-specific screenshots and features below the introduction. The Hen Local Translator page also carries its live caption demonstration, workflow, inquiry form link, and full conference showcase. Feature GOSIM Shenzhen and AGIC Shenzhen AI Expo on the homepage. Show the entire poster at its original aspect ratio, including the event logo.
 
 When reviewing a change, compare the new artwork directly with the reference above. Open both locales at a desktop width and a narrow phone width. Check that long titles wrap, drawings retain their proportions, the Projects menu is keyboard accessible, and the production pages load only the expected font for their locale.
