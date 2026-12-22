@@ -1,6 +1,6 @@
 # 很 Local 网站
 
-The [Hen Local](https://github.com/Hen-Local) website features Hen Local Translator, Player, and Meeting Agent.
+The [Hen Local](https://github.com/Hen-Local) website features Hen Local Translator, Hen Local Player, and Hen Local Meeting Minutes.
 
 For the website’s illustration style, colors, typography, and project layouts, see the [Hen Local design guide](./DESIGN.md).
 

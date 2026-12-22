@@ -45,6 +45,7 @@ body {
 html[lang="en"] body { font-family: "Manrope", Arial, Helvetica, "SF Pro Display", sans-serif; }
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
+.site-icon { display: inline-block; flex: none; vertical-align: middle; }
 h1, h2, h3 { text-wrap: balance; }
 button, a { -webkit-tap-highlight-color: transparent; }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
@@ -80,9 +81,7 @@ main[data-locale] > section:not(:first-child) { border-top: 1px solid var(--line
 .contact-link { min-height: 44px; padding: 0 20px; display: inline-flex; align-items: center; border: 1px solid var(--blue); background: var(--blue); color: white; font-size: 13px; font-weight: 600; letter-spacing: .02em; }
 .contact-link:hover { background: var(--ink); border-color: var(--ink); }
 .language-menu { position: relative; }
-.language-trigger { width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; gap: 4px; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
-.language-trigger:hover, .language-trigger[aria-expanded="true"] { background: #ededed; }
-.language-trigger span { font-size: 10px; }
+.language-trigger { border: 0; background: transparent; color: var(--ink); white-space: nowrap; }
 .language-popover { width: 132px; padding: 6px; position: absolute; z-index: 80; top: calc(100% + 8px); right: 0; display: grid; background: white; border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(0,0,0,.1); }
 .language-popover a { min-height: 42px; padding: 0 11px; display: flex; align-items: center; background: transparent; color: var(--ink); text-align: left; font: inherit; font-size: 13px; cursor: pointer; }
 .language-popover a:hover, .language-popover a:focus-visible, .language-popover a[aria-current="true"] { background: var(--ink); color: white; }
@@ -186,15 +185,14 @@ main[data-project="translator"] .requirements { font-size: 12px; line-height: 1.
 .project-kv-title { position: absolute; top: 14%; left: 7%; display: grid; gap: 10px; color: white; }
 .project-kv-title strong { font-size: clamp(24px, 2.4vw, 34px); font-weight: 650; letter-spacing: -.045em; }
 .project-kv-title span { color: #b5cbf7; font-size: 10px; letter-spacing: .18em; }
-.project-card-title { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 14px; }
-.project-card-title > span { color: var(--blue); font-size: 16px; }
+.project-card-title { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 14px; }
+.project-card-title .icon-external { color: var(--blue); }
 .project-card h3 { margin: 0; font-size: 16px; line-height: 1.5; font-weight: 600; letter-spacing: -.025em; text-wrap: initial; }
 .project-card-link:hover h3 { color: var(--blue); }
 .project-detail { margin: 5px 0 12px; color: #625d56; font-size: 12px; line-height: 1.8; }
 .project-card-meta { margin-top: auto; font-variant-numeric: tabular-nums; }
 .project-date { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; color: var(--muted); font-size: 11px; line-height: 1.8; }
 .project-scale { margin: 0; flex-shrink: 0; color: var(--muted); font-size: 11px; line-height: 1.6; font-weight: 400; white-space: nowrap; }
-.project-playback span { font-size: 13px; }
 
 .spot-illustration { display: block; max-width: 100%; height: auto; object-fit: contain; }
 /* All supporting illustrations use one shared canvas size across sections. */
@@ -238,7 +236,7 @@ main[data-locale="zh"] .section-title, main[data-locale="zh"] .privacy-heading h
 .faq-list article + article { border-top: 1px solid var(--line); }
 .faq-list button { width: 100%; min-height: 82px; padding: 24px 0; display: grid; grid-template-columns: 42px 1fr auto; align-items: center; gap: 20px; border: 0; background: transparent; color: var(--ink); text-align: left; cursor: pointer; font: inherit; font-size: 16px; font-weight: 500; line-height: 1.6; }
 .faq-list button > span { color: var(--blue); font-size: 11px; }
-.faq-list button b { font-size: 24px; font-weight: 400; transition: transform 150ms ease; }
+.faq-list .icon-plus { width: 20px; height: 20px; transition: transform 150ms ease; }
 .faq-answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 180ms ease; }
 .faq-answer-content { min-height: 0; overflow: hidden; margin-left: 62px; }
 .faq-answer p { max-width: 780px; margin: 0; color: #57524c; font-size: 14px; line-height: 1.9; }
@@ -246,7 +244,7 @@ main[data-locale="zh"] .section-title, main[data-locale="zh"] .privacy-heading h
 .faq-list article.is-active .faq-answer-content { padding-bottom: 24px; }
 .faq-hardware { max-width: 720px; margin: 16px 0 0; }
 .faq-hardware img { width: auto; max-height: 180px; }
-.faq-list article.is-active button b { transform: rotate(45deg); }
+.faq-list article.is-active .icon-plus { transform: rotate(45deg); }
 
 .section-tag { width: max-content; padding: 8px 10px; border: 1px solid var(--line); font-size: 11px; font-weight: 600; letter-spacing: .04em; }
 .access-section { min-height: 420px; padding: var(--section-space) var(--page-gutter); display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 300px); align-items: center; gap: 7vw; background: var(--ink); color: white; }
@@ -394,5 +392,5 @@ main[data-locale="zh"].contact-page .contact-intro h1 { font-size: clamp(30px, 3
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .button, .faq-answer, .faq-list button b, .project-artwork, .project-controls button { transition: none; }
+  .button, .faq-answer, .faq-list .icon-plus, .project-artwork, .project-controls button { transition: none; }
 }

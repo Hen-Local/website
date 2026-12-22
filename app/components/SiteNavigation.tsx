@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { localizedHref, projectIds, type Page } from "../../i18n/routing";
 import { organizationUrl } from "../data/projects";
 import LanguageSwitcher from "./LanguageSwitcher";
+import Icon from "./Icon";
 
 export function Brand({ footer = false }: { footer?: boolean }) {
   const locale = useLocale();
@@ -14,10 +15,6 @@ export function Brand({ footer = false }: { footer?: boolean }) {
     <span className="brand-mark"><img src="/logo-mark.png" alt="" width="36" height="36" /></span>
     <span className="brand-copy"><strong>{t("brandName")}</strong></span>
   </a>;
-}
-
-export function ExternalArrow() {
-  return <span className="external-arrow" aria-hidden="true">↗</span>;
 }
 
 export function SiteHeader({ page }: { page: Page }) {
@@ -67,17 +64,17 @@ export function SiteHeader({ page }: { page: Page }) {
             // Let a click keep a hover-open menu available until explicitly dismissed.
             if (event.detail > 0 && menu.current?.open && openedByHover.current) event.preventDefault();
             openedByHover.current = false;
-          }}>{t("projects")} <span aria-hidden="true" className="chevron" /></summary>
+          }}>{t("projects")} <Icon name="chevron" /></summary>
           <div className="project-menu-list">
             {projectIds.map((id) => <a key={id} data-project={id} href={localizedHref(locale, id)} aria-current={page === id ? "page" : undefined}>
               {product(`${id}.name`)}
             </a>)}
             <a className="mobile-menu-link" href={about} onClick={() => { if (menu.current) menu.current.open = false; }}>{t("about")}</a>
-            <a className="mobile-menu-link" href={organizationUrl}>GitHub <ExternalArrow /></a>
+            <a className="mobile-menu-link" href={organizationUrl}>GitHub <Icon name="external" /></a>
           </div>
         </details>
         <a className="wide-nav-link" href={about}>{t("about")}</a>
-        <a className="wide-nav-link" href={organizationUrl}>GitHub <ExternalArrow /></a>
+        <a className="wide-nav-link" href={organizationUrl}>GitHub <Icon name="external" /></a>
       </nav>
       <div className="header-actions"><LanguageSwitcher page={page} /></div>
   </header>;
@@ -88,6 +85,6 @@ export function SiteFooter() {
   const t = useTranslations("catalog");
   return <footer className="catalog-footer"><Brand footer />
     <div>{projectIds.map((id) => <a key={id} href={localizedHref(locale, id)}>{t(`${id}.name`)}</a>)}</div>
-    <a href={organizationUrl}>GitHub <ExternalArrow /></a>
+    <a href={organizationUrl}>GitHub <Icon name="external" /></a>
   </footer>;
 }

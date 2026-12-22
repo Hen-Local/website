@@ -5,9 +5,10 @@ import { useLocale, useTranslations } from "next-intl";
 import { localizedHref, projectIds } from "../../i18n/routing";
 import { organizationUrl, projects } from "../data/projects";
 import { featuredEvents } from "../data/events";
-import { SiteHeader, SiteFooter, ExternalArrow } from "./SiteNavigation";
+import { SiteHeader, SiteFooter } from "./SiteNavigation";
 import SpotIllustration from "./SpotIllustration";
 import WorkflowDiagram from "./WorkflowDiagram";
+import Icon from "./Icon";
 
 export default function HomePage() {
   const locale = useLocale();
@@ -24,8 +25,8 @@ export default function HomePage() {
           <h1 className="hero-title">{t("headlineFirst")}<br /><em>{t("headlineSecond")}{locale === "en" && " "}{t("headlineAccent")}</em></h1>
           <p className="hero-lede">{t("intro")}</p>
           <div className="hero-actions">
-            <a className="button button-primary" href={localizedHref(locale, "translator")}>{t("checkOutTranslator")} <span aria-hidden="true">→</span></a>
-            <a className="button button-light" href={organizationUrl}>GitHub <ExternalArrow /></a>
+            <a className="button button-primary" href={localizedHref(locale, "translator")}>{t("checkOutTranslator")} <Icon name="right" /></a>
+            <a className="button button-light" href={organizationUrl}>GitHub <Icon name="external" /></a>
           </div>
         </div>
         <SpotIllustration name="consultation-planning" className="hero-sketch" loading="eager" />
@@ -43,7 +44,7 @@ export default function HomePage() {
                 <h3>{product(`${id}.name`)}</h3>
                 <p className="hero-lede">{product(`${id}.teaser`)}</p>
                 <span className="catalog-action" id={`explore-${id}`}>
-                  {product(`${id}.explore`)} <span className="catalog-arrow" aria-hidden="true">→</span>
+                  {product(`${id}.explore`)} <span className="catalog-arrow"><Icon name="right" /></span>
                 </span>
               </div>
               {flagship ? <div className="flagship-art">
@@ -64,13 +65,13 @@ export default function HomePage() {
         <div>
           <h2 className="section-title" id="field-title">{t("fieldTitle")}</h2>
           <p className="hero-lede">{t("fieldCopy")}</p>
-          <a className="project-link" href={localizedHref(locale, "translator", "", "#projects")}>{t("moreEvents")} <span aria-hidden="true">→</span></a>
+          <a className="project-link" href={localizedHref(locale, "translator", "", "#projects")}>{t("moreEvents")} <Icon name="right" /></a>
         </div>
         <div className="field-events">
           {featuredEvents.map((item) => <a className="field-event" key={item.id} href={item.website}
             style={{ flexGrow: item.width / item.height }}>
             <img src={item.image} alt="" width={item.width} height={item.height} loading="lazy" />
-            <span>{event(`${item.id}.name`)} <ExternalArrow /></span>
+            <span>{event(`${item.id}.name`)} <Icon name="external" /></span>
           </a>)}
         </div>
       </section>

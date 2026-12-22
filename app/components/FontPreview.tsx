@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { fontOptions, fontPreviewPath, getPreviewFont, isPreviewFont } from "./font-options";
 import { updateFontPreviewQuery, useFontPreviewQuery } from "./use-font-preview-query";
 import "./font-preview.css";
+import Icon from "./Icon";
 
 function subscribeNarrow(callback: () => void) {
   const media = matchMedia("(max-width: 700px)");
@@ -59,7 +60,7 @@ export default function FontPreview() {
   const scale = Math.min(1, availableWidth / nativeWidth);
 
   return <main className="font-study">
-    <header className="font-study-header"><a href="/en/">← HEN LOCAL</a><span>ENGLISH TYPOGRAPHY / 01</span><a href={`${fontPreviewPath}canvas/?font=${font.id}`} target="_blank" rel="noreferrer">Open full preview ↗</a></header>
+    <header className="font-study-header"><a href="/en/"><Icon name="left" /> HEN LOCAL</a><span>ENGLISH TYPOGRAPHY / 01</span><a href={`${fontPreviewPath}canvas/?font=${font.id}`} target="_blank" rel="noreferrer">Open full preview <Icon name="external" /></a></header>
     <section className="font-study-intro"><span className="story-label">A TYPE STUDY</span><h1>Find the right voice.</h1><p>Four directions for the English website. Compare the same copy, sizes and spacing, then try each on the actual page.</p></section>
 
     <div className="font-study-options" role="group" aria-label="English font options">
@@ -78,8 +79,8 @@ export default function FontPreview() {
 
     {compare ? <section className="font-study-comparison" aria-label="Font comparison at equal sizes">
       {fontOptions.slice(0, 4).map((option, index) => <article className="font-study-specimen" key={option.id}>
-        <div className="font-study-specimen-heading"><span>0{index + 1} / {option.name}</span><button type="button" onClick={() => updateFontPreviewQuery({ font: option.id, view: "page" })}>Try on page ↗</button></div>
-        <div className="font-study-specimen-copy" style={{ fontFamily: option.family }}><span>{t("eyebrow")}</span><h2>{t("headlineFirst")}<br /><em>{t("headlineSecond")} {t("headlineAccent")}</em></h2><p>{t("intro")}</p><div className="font-study-specimen-button">{t("checkOutTranslator")} <span>→</span></div><h3>{t("ourProjects")}</h3><p className="font-study-glyphs">Aa Bb Gg Rr &amp; 0123456789</p></div>
+        <div className="font-study-specimen-heading"><span>0{index + 1} / {option.name}</span><button type="button" onClick={() => updateFontPreviewQuery({ font: option.id, view: "page" })}>Try on page <Icon name="external" /></button></div>
+        <div className="font-study-specimen-copy" style={{ fontFamily: option.family }}><span>{t("eyebrow")}</span><h2>{t("headlineFirst")}<br /><em>{t("headlineSecond")} {t("headlineAccent")}</em></h2><p>{t("intro")}</p><div className="font-study-specimen-button">{t("checkOutTranslator")} <Icon name="right" /></div><h3>{t("ourProjects")}</h3><p className="font-study-glyphs">Aa Bb Gg Rr &amp; 0123456789</p></div>
       </article>)}
     </section> : <section className="font-study-live" aria-label="Live homepage font preview">
       <div className="font-study-live-caption"><div><strong>{font.name}</strong><span>{font.description}</span></div><span className="font-study-ready" role="status">{loadError ? "Font could not load. Refresh to retry." : appliedFont === font.id ? `${nativeWidth} px · Ready` : "Loading preview…"}</span></div>
@@ -89,6 +90,6 @@ export default function FontPreview() {
       <p className="font-study-hint">Scroll inside the preview to inspect the rest of the page. Use “Open full preview” to see it at your browser’s full size.</p>
     </section>}
 
-    <footer className="font-study-footer"><span>Manrope is the current English font. Try other options here.</span><div>{fontOptions.slice(0, 4).map((option) => <a key={option.id} href={option.source!} target="_blank" rel="noreferrer">{option.name} ↗</a>)}</div></footer>
+    <footer className="font-study-footer"><span>Manrope is the current English font. Try other options here.</span><div>{fontOptions.slice(0, 4).map((option) => <a key={option.id} href={option.source!} target="_blank" rel="noreferrer">{option.name} <Icon name="external" /></a>)}</div></footer>
   </main>;
 }

@@ -143,9 +143,9 @@ test("the localized free release offers inquiries and keeps the Mac installer be
 test("the catalog and dedicated pages expose the verified project destinations before hydration", async () => {
   const org = "https://github.com/Hen-Local";
   const destinations = {
-    translator: { zh: "很 Local 本地翻译", action: "contact/" },
-    player: { zh: "很 Local 播放器", repo: "Hen-Local-Player", action: org + "/Hen-Local-Player/releases/latest" },
-    "meeting-agent": { zh: "很 Local 会议助手", repo: "Hen-Local-Meeting-Agent", action: org + "/Hen-Local-Meeting-Agent#quickstart" },
+    translator: { zh: "很 Local 本地翻译", en: "Hen Local Translator", action: "contact/" },
+    player: { zh: "很 Local 播放器", en: "Hen Local Player", repo: "Hen-Local-Player", action: org + "/Hen-Local-Player/releases/latest" },
+    "meeting-agent": { zh: "很 Local 会议助手", en: "Hen Local Meeting Minutes", repo: "Hen-Local-Meeting-Agent", action: org + "/Hen-Local-Meeting-Agent#quickstart" },
   };
   for (const locale of ["zh", "en"]) {
     const readPage = async (path) => (await readFile(new URL(`../dist/client/${locale}/${path}index.html`, import.meta.url), "utf8")).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
@@ -159,7 +159,9 @@ test("the catalog and dedicated pages expose the verified project destinations b
     const catalog = home.match(/<section id="projects"[\s\S]*?<\/section>/)?.[0];
     const cards = [...catalog.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)];
     assert.equal(cards.length, Object.keys(destinations).length);
-    for (const [id, { zh, repo, action }] of Object.entries(destinations)) {
+    for (const [id, destination] of Object.entries(destinations)) {
+      const { repo, action } = destination;
+      const name = destination[locale];
       const path = `projects/${id}/`;
       const href = `href="/${locale}/${path}"`;
       assert.ok(menu?.includes(href));
@@ -171,12 +173,11 @@ test("the catalog and dedicated pages expose the verified project destinations b
       const intro = project.match(/<section class="hero[^"]*"[\s\S]*?<\/section>/)?.[0];
       assert.match(intro, /class="project-icon"/);
       if (repo) assert.match(intro, /class="spot-illustration hero-sketch"/);
-      if (locale === "zh") {
-        assert.ok(menu.includes(zh));
-        assert.ok(card[2].includes(`<h3>${zh}</h3>`));
-        assert.ok(card[2].includes("了解" + zh));
-        assert.ok(intro.includes(zh));
-      }
+      assert.ok(menu.includes(name));
+      assert.ok(card[2].includes(`<h3>${name}</h3>`));
+      assert.ok(card[2].includes((locale === "zh" ? "了解" : "Explore ") + name));
+      assert.ok(intro.includes(name));
+      assert.ok(project.includes(`<title>${name}`));
       if (repo) assert.ok(project.includes(`href="${org}/${repo}"`));
       assert.ok(project.includes(`href="${id === "translator" ? "/" + locale + "/" : ""}${action}"`));
       const screenshots = [...project.matchAll(/<img[^>]* src="(\/projects\/[^"]+)"/g)];
@@ -184,5 +185,25 @@ test("the catalog and dedicated pages expose the verified project destinations b
       for (const [, src] of screenshots) await readFile(new URL("../dist/client" + src, import.meta.url));
     }
     assert.ok(home.includes(`href="/${locale}/projects/translator/#projects"`));
+  }
+});
+
+test("localized pages use shared SVGs for the globe, both menu chevrons and directional controls", async () => {
+  for (const locale of ["zh", "en"]) {
+    for (const path of ["", "projects/player/", "projects/meeting-agent/", "projects/translator/", "contact/"]) {
+      const page = await readFile(new URL(`../dist/client/${locale}/${path}index.html`, import.meta.url), "utf8");
+      const html = page.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+      const header = html.match(/<header\b[\s\S]*?<\/header>/)?.[0];
+      assert.match(header, /class="language-trigger"[^>]*>\s*<svg class="site-icon icon-globe"/);
+      assert.equal(header.match(/<svg class="site-icon icon-chevron"/g)?.length, 2);
+      assert.match(header, /<svg class="site-icon icon-external"/);
+      assert.doesNotMatch(html, /[→←↑↓↗⌄▷Ⅱ]/);
+      if (locale === "en") {
+        for (const name of ["Hen Local Translator", "Hen Local Player", "Hen Local Meeting Minutes"]) {
+          assert.ok(header.includes(name));
+          if (path !== "contact/") assert.ok(html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0].includes(name));
+        }
+      }
+    }
   }
 });

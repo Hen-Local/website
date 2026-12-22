@@ -74,7 +74,7 @@
       },
       "2": {
         "0": "Where are audio and transcripts stored?",
-        "1": "Audio is processed on your Mac. Turn on Auto-save transcript under Settings → Subtitles to keep a local bilingual record. Open the transcript folder from the same pane."
+        "1": "Audio is processed on your Mac. In Settings, open Subtitles and turn on Auto-save transcript to keep a local bilingual record. Open the transcript folder from the same pane."
       },
       "3": {
         "0": "Which devices can I connect?",
@@ -224,16 +224,16 @@
       "explore": "Explore Hen Local Translator"
     },
     "player": {
-      "name": "Player",
-      "title": "Player · Hen Local",
+      "name": "Hen Local Player",
+      "title": "Hen Local Player for Mac",
       "headline": "Bilingual subtitles",
       "highlight": "for video and audio.",
-      "teaser": "A local-first media playback experience.",
+      "teaser": "Bilingual subtitles for video and audio.",
       "description": "Watch a film or listen to a recording with bilingual subtitles generated on your Mac.",
-      "explore": "Explore Player",
+      "explore": "Explore Hen Local Player",
       "action": "Download for macOS",
       "requirements": "Apple silicon · macOS 14 or later",
-      "preview": "Player displaying Japanese and English subtitles over a film of Mount Fuji.",
+      "preview": "Hen Local Player displaying Japanese and English subtitles over a film of Mount Fuji.",
       "secondPreview": "The audio view with a timestamped transcript alongside playback.",
       "feature1": "Two languages on screen",
       "detail1": "Read the original dialogue and its translation together as the video plays.",
@@ -243,17 +243,17 @@
       "detail3": "Download the models once, generate subtitles offline, and use them again on your next viewing."
     },
     "meeting-agent": {
-      "name": "Meeting Agent",
-      "title": "Meeting Agent · Hen Local",
+      "name": "Hen Local Meeting Minutes",
+      "title": "Hen Local Meeting Minutes",
       "headline": "Live captions now,",
       "highlight": "minutes to review later.",
-      "teaser": "Local-first AI for everyday meetings and collaboration.",
+      "teaser": "Live captions and draft meeting minutes.",
       "description": "Follow a Chinese–English discussion live, see who spoke, and review a draft of the meeting minutes. Audio processing runs on the room’s Mac.",
-      "explore": "Explore Agent",
+      "explore": "Explore Hen Local Meeting Minutes",
       "action": "Set up from source",
       "requirements": "Apple silicon Mac · Source setup",
-      "preview": "Live bilingual subtitle wall from the original Forum Agent interface.",
-      "secondPreview": "Operator console in the original Forum Agent web interface.",
+      "preview": "Live bilingual captions in the original Hen Local Meeting Minutes interface.",
+      "secondPreview": "The original web console for Hen Local Meeting Minutes.",
       "feature1": "Follow each speaker",
       "detail1": "Anonymous speaker labels keep turns distinct in a mixed Chinese and English transcript.",
       "feature2": "Share live captions",

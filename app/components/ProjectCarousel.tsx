@@ -4,6 +4,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useFormatter, useTranslations } from "next-intl";
+import Icon from "./Icon";
 
 const AUTOPLAY_PIXELS_PER_SECOND = 80;
 
@@ -155,9 +156,9 @@ export default function ProjectCarousel({ projects }: {
         <div className="project-navigation">
           <span className="project-position" aria-hidden="true"><b>{String(activeProject + 1).padStart(2, "0")}</b><span>/ {String(projects.length).padStart(2, "0")}</span></span>
           <div className="project-controls">
-            <button type="button" aria-label={t("projectPrevious")} aria-controls="project-carousel" onClick={() => scrollProjects(-1)}><span aria-hidden="true">←</span></button>
-            <button className="project-playback" type="button" aria-label={isPlaying ? t("projectPause") : t("projectPlay")} aria-pressed={!isPlaying} aria-controls="project-carousel" onClick={() => setIsPlaying((playing) => !playing)}><span aria-hidden="true">{isPlaying ? "Ⅱ" : "▷"}</span></button>
-            <button type="button" aria-label={t("projectNext")} aria-controls="project-carousel" onClick={() => scrollProjects(1)}><span aria-hidden="true">→</span></button>
+            <button type="button" aria-label={t("projectPrevious")} aria-controls="project-carousel" onClick={() => scrollProjects(-1)}><Icon name="left" /></button>
+            <button className="project-playback" type="button" aria-label={isPlaying ? t("projectPause") : t("projectPlay")} aria-pressed={!isPlaying} aria-controls="project-carousel" onClick={() => setIsPlaying((playing) => !playing)}><Icon name={isPlaying ? "pause" : "play"} /></button>
+            <button type="button" aria-label={t("projectNext")} aria-controls="project-carousel" onClick={() => scrollProjects(1)}><Icon name="right" /></button>
           </div>
         </div>
       </div>
@@ -178,7 +179,7 @@ export default function ProjectCarousel({ projects }: {
                 {project.imageOverlay && <img className="project-image-overlay" src={project.imageOverlay} alt="" width="1400" height="136" loading="lazy" decoding="async" draggable={false} />}
                 {project.artwork === "rust" && <div className="project-kv-title" aria-hidden="true"><strong>RustChinaConf</strong><span>SHENZHEN 2026</span></div>}
               </div>
-              <div className="project-card-title"><h3>{project.name}</h3><span aria-hidden="true">↗</span></div>
+              <div className="project-card-title"><h3>{project.name}</h3><Icon name="external" /></div>
             </a>
             <p className="project-detail">{project.detail}</p>
             <div className="project-card-meta">

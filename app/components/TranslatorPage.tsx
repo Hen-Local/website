@@ -12,6 +12,7 @@ import ProjectHeading from "./ProjectHeading";
 import WorkflowDiagram from "./WorkflowDiagram";
 import SpotIllustration from "./SpotIllustration";
 import { SiteHeader, SiteFooter } from "./SiteNavigation";
+import Icon from "./Icon";
 
 const previews = [
   { id: "interface", width: 1360, height: 848 },
@@ -53,8 +54,8 @@ export default function TranslatorPage() {
           <ProjectHeading project="translator" />
           <p className="hero-lede">{t("lede")}</p>
           <div className="hero-actions">
-            <a className="button button-primary" href={contactHref}>{common("contactAction")} <span aria-hidden="true">→</span></a>
-            <a className="button button-light" href="#captions">{t("seeCaptions")} <span aria-hidden="true">↓</span></a>
+            <a className="button button-primary" href={contactHref}>{common("contactAction")} <Icon name="right" /></a>
+            <a className="button button-light" href="#captions">{t("seeCaptions")} <Icon name="down" /></a>
           </div>
           <p className="requirements">
             {common("macRequirements")}<br />
@@ -120,7 +121,7 @@ export default function TranslatorPage() {
       <section className="faq-section" id="faq">
         <div className="faq-heading"><h2>{t("faqTitle")}</h2></div>
         <div className="faq-list">{faqs.map(([question, answer], index) => <article className={activeFaq === index ? "is-active" : ""} key={question}>
-          <button type="button" aria-expanded={activeFaq === index} aria-controls={`faq-answer-${index}`} onClick={() => setActiveFaq((current) => current === index ? null : index)}><span>0{index + 1}</span>{question}<b aria-hidden="true">＋</b></button>
+          <button type="button" aria-expanded={activeFaq === index} aria-controls={`faq-answer-${index}`} onClick={() => setActiveFaq((current) => current === index ? null : index)}><span>0{index + 1}</span>{question}<Icon name="plus" /></button>
           <div className="faq-answer" id={`faq-answer-${index}`} aria-hidden={activeFaq !== index}><div className="faq-answer-content">
             <p>{answer}</p>
             {index === 3 && <figure className="faq-hardware"><SpotIllustration name="hardware-connections" alt={t("hardwareAlt")} /></figure>}
@@ -131,7 +132,7 @@ export default function TranslatorPage() {
       <section className="access-section">
         <div><h2>{t("inquiryTitle")}</h2><p>{t("inquiryIntro")}</p></div>
         <div className="access-actions">
-          <a className="button button-primary" href={contactHref}>{common("contactAction")} <span aria-hidden="true">→</span></a>
+          <a className="button button-primary" href={contactHref}>{common("contactAction")} <Icon name="right" /></a>
         </div>
       </section>
 

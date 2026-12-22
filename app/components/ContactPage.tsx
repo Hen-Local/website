@@ -7,6 +7,7 @@ import SpotIllustration from "./SpotIllustration";
 import { SiteHeader } from "./SiteNavigation";
 import macInstaller from "../data/mac-beta.json";
 import { createInquiryPayload, hasSavedInquiry } from "../contact/inquiry";
+import Icon from "./Icon";
 
 const formEndpoint = process.env.NEXT_PUBLIC_CONTACT_FORM_ENDPOINT?.trim()
   || "https://forms.pitun.cc/api/inquiries";
@@ -52,7 +53,7 @@ export default function ContactPage() {
     <main className="contact-page" data-locale={locale}>
       <section className="contact-intro">
         <div>
-          <a className="back-to-projects" href={translatorHref}>← {t("back")}</a>
+          <a className="back-to-projects" href={translatorHref}><Icon name="left" /> {t("back")}</a>
           <h1>{status === "success" ? t("success") : t("title")}</h1>
           {status !== "success" && <p>{t("intro")}</p>}
         </div>
@@ -78,7 +79,7 @@ export default function ContactPage() {
           <div className="inquiry-form inquiry-confirmation">
             <p ref={confirmation} tabIndex={-1} role="status">{t("confirmation")}</p>
             <a className="button button-primary" href={macInstaller.url} aria-describedby="installer-size">
-              {t("downloadInstaller")} <span aria-hidden="true">↓</span>
+              {t("downloadInstaller")} <Icon name="down" />
             </a>
             <p id="installer-size">{t("installerTitle")} · {installerDetails}</p>
           </div>
@@ -91,7 +92,7 @@ export default function ContactPage() {
             <label className="full-field"><span>{t("fields.message")} *</span><textarea name="message" required rows={4} maxLength={2000} placeholder={t("placeholders.message")} /></label>
           </div>
           <label className="consent-field"><input type="checkbox" name="consent" required /><span>{t("fields.consent")} *</span></label>
-          <div className="submit-row"><button type="submit" disabled={status === "sending"}>{status === "sending" ? t("sending") : t("submit")}<span aria-hidden="true">→</span></button>{statusText && <p role="status" className={`form-status status-${status === "too-long" ? "error" : status}`}>{statusText}</p>}</div>
+          <div className="submit-row"><button type="submit" disabled={status === "sending"}>{status === "sending" ? t("sending") : t("submit")}<Icon name="right" /></button>{statusText && <p role="status" className={`form-status status-${status === "too-long" ? "error" : status}`}>{statusText}</p>}</div>
         </form>}
       </section>
     </main>

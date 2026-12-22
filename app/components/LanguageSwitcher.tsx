@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { htmlLanguages, locales, localizedHref, localeStorageKey, type Page } from "../../i18n/routing";
+import Icon from "./Icon";
 
 export default function LanguageSwitcher({ page }: { page: Page }) {
   const locale = useLocale();
@@ -33,7 +34,11 @@ export default function LanguageSwitcher({ page }: { page: Page }) {
       <button className="language-trigger" ref={triggerRef} type="button" aria-label={t("languageLabel")} aria-expanded={open} aria-controls="language-options" onClick={() => {
         setSuffix({ search: location.search, hash: location.hash });
         setOpen((value) => !value);
-      }}>{t("currentLanguage")}<span aria-hidden="true">⌄</span></button>
+      }}>
+        <Icon name="globe" />
+        {t("currentLanguage")}
+        <Icon name="chevron" />
+      </button>
       {open && <div className="language-popover" id="language-options" role="group" aria-label={t("languageLabel")}>
         {locales.map((nextLocale) => <a key={nextLocale} href={localizedHref(nextLocale, page, suffix.search, suffix.hash)} lang={htmlLanguages[nextLocale]} hrefLang={htmlLanguages[nextLocale]} aria-current={locale === nextLocale ? "true" : undefined} onClick={() => {
           try { localStorage.setItem(localeStorageKey, nextLocale); } catch { /* Links work without storage. */ }

@@ -12,8 +12,8 @@ Draw a person doing something with the product. Use slightly irregular black con
 | --- | --- | --- |
 | Hen Local | Two people working together at a laptop | Green check marks on their notes |
 | Hen Local Translator | A microphone feeds a laptop that sends captions to a screen | Blue arrows and underlines |
-| Player | A viewer follows a subtitled film on a laptop | Green playback position |
-| Meeting Agent | Two speakers in conversation, with captions behind them | Pink speech marks and caption underline |
+| Hen Local Player | A viewer follows a subtitled film on a laptop | Green playback position |
+| Hen Local Meeting Minutes | Two speakers in conversation, with captions behind them | Pink speech marks and caption underline |
 
 Start with the existing drawings in [the illustration library](public/illustrations/). When a new subject needs artwork, give the illustrator the workflow reference and a finished spot drawing at the intended size. For a spot, export a 960 × 480 WebP and render it with `SpotIllustration`. Keep important labels in localized HTML. The workflow diagram has separate English and Chinese drawings and a portrait version for phones.
 
@@ -26,13 +26,15 @@ Use the tokens in [globals.css](app/globals.css). Separate major page sections w
 | `--paper` / `--ink` | `#FFFFFF` / `#111111` | Page, headings, drawing backgrounds and outlines |
 | `--blue` | `#0003FE` | Hen Local Translator default accent (neon blue), shared Hen Local actions and keyboard focus |
 | `--orange` | `#FF5705` | Shared stripe, illustration and form details |
-| `--pink` | `#FF0073` | Meeting Agent accent |
-| `--green` | `#51F91B` | Player accent, shared illustration details and ready indicators |
+| `--pink` | `#FF0073` | Hen Local Meeting Minutes accent |
+| `--green` | `#51F91B` | Hen Local Player accent, shared illustration details and ready indicators |
 | `--muted` / `--line` | `#746F66` / black at 16% opacity | Captions, requirements and section dividers |
 
 Use the square logo tile and underlined wordmark from the shared header. The top edge carries a 2 px stripe in four equal segments, from left to right in blue, orange, green, and pink.
 
 The Projects menu opens on mouse hover, tap, or keyboard activation. Use a light blue tint on the open trigger and each project's tint on its menu row. The chevron turns as the list fades into view. Keep both transitions immediate when reduced motion is enabled.
+
+Use the shared SVGs in [Icon.tsx](app/components/Icon.tsx) for all interface arrows. Rotate the same arrow for forward, back, down and external links. Pair the language label with a globe and the same rotating chevron used by Projects.
 
 Use the project accent for its Projects menu swatch, project-page title underline, catalog arrow, and primary action. Use white text on blue buttons and ink text on green and pink. Set `data-project` to the project slug on its page, catalog entry, or menu link so descendants inherit `--project-accent` and `--on-project-accent`. Shared Hen Local actions use blue. Secondary actions use the outlined button. Keep project features on white with square edges. Show real screenshots in their original colors, at their native proportions, with a caption and a link to the full image.
 
@@ -50,7 +52,7 @@ English pages use the existing self-hosted **Manrope** variable font. Chinese pa
 
 ## Project layouts
 
-The homepage hero links directly to Hen Local Translator. The catalog gives it a full-width feature and places Player and Meeting Agent side by side beneath it. At phone widths, stack the projects in reading order. Give each project equal prominence in the Projects menu.
+The homepage hero links directly to Hen Local Translator. The catalog gives it a full-width feature and places Hen Local Player and Hen Local Meeting Minutes side by side beneath it. At phone widths, stack the projects in reading order. Give each project equal prominence in the Projects menu.
 
 Each catalog card is a single link that includes the sketch, title, and action. Separate cards with white space and a pale tint of the project color. Keep card titles in plain ink. On hover or keyboard focus, deepen the tint and move the action arrow slightly to the right. Keyboard focus also outlines the full card. With reduced motion enabled, use the color and focus cues alone.
 

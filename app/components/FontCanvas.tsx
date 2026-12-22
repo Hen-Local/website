@@ -6,6 +6,7 @@ import ContactPage from "./ContactPage";
 import { fontPreviewPath, getPreviewFont, isPreviewFont, type PreviewFontId } from "./font-options";
 import { useFontPreviewQuery } from "./use-font-preview-query";
 import "./font-preview.css";
+import Icon from "./Icon";
 
 export default function FontCanvas({ page = "home" }: { page?: "home" | "contact" }) {
   const query = useFontPreviewQuery();
@@ -48,7 +49,7 @@ export default function FontCanvas({ page = "home" }: { page?: "home" | "contact
   }
 
   return <div className="font-canvas" data-preview-font={font.id}>
-    {!embedded && <div className="font-canvas-bar"><a href={`${fontPreviewPath}?font=${font.id}`}>← Font options</a><span>{font.name} <small>Preview</small></span></div>}
+    {!embedded && <div className="font-canvas-bar"><a href={`${fontPreviewPath}?font=${font.id}`}><Icon name="left" /> Font options</a><span>{font.name} <small>Preview</small></span></div>}
     <div style={{ fontFamily: font.family }} onClickCapture={keepPreviewFont}>{page === "contact" ? <ContactPage /> : <HomePage />}</div>
   </div>;
 }
