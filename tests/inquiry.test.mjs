@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { createInquiryPayload, hasSavedInquiry } from "../app/contact/inquiry.ts";
 
-test("unlocks the beta only for a saved survey receipt", async () => {
+test("acknowledges an inquiry only after a saved receipt", async () => {
   const receipt = { ok: true, id: "926c9e95-2eb4-45c7-8ce1-98898c554ffc" };
   assert.equal(await hasSavedInquiry(Response.json(receipt, { status: 201 })), true);
   for (const [status, data] of [[200, { ok: true }], [201, { ok: true }], [201, { ok: false }], [503, receipt]]) {

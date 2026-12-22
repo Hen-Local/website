@@ -6,11 +6,11 @@ import { runInNewContext } from "node:vm";
 test("preserves the Hen Local Translator page and conference showcases", async () => {
   const html = await readFile(new URL("../dist/client/zh/projects/translator/index.html", import.meta.url), "utf8");
 
-  assert.match(html, /Hen Local Translator/);
+  assert.match(html, /很 Local 本地翻译/);
   assert.match(html, /很 Local/);
   assert.match(html, /会议实时翻译/);
   assert.match(html, /就在你的 Mac 上/);
-  assert.match(html, /音频在 Mac 上处理/);
+  assert.match(html, /语音识别和翻译都在 Mac 上完成/);
   assert.match(html, /GOSIM Shenzhen 2026/);
   assert.match(html, /GOSIM Paris 2026/);
   assert.match(html, /国际论坛与发布会/);
@@ -33,10 +33,10 @@ test("exports the meeting inquiry form", async () => {
   const html = await readFile(new URL("../dist/client/zh/contact/index.html", import.meta.url), "utf8");
   const source = await readFile(new URL("../app/components/ContactPage.tsx", import.meta.url), "utf8");
 
-  assert.match(html, /试用问卷/);
+  assert.match(html, /使用咨询/);
   assert.match(html, /使用场景/);
-  assert.match(html, /个人试用可填/);
-  assert.match(html, /提交问卷/);
+  assert.match(html, /个人用户可填/);
+  assert.match(html, /提交咨询/);
   assert.match(source, /NEXT_PUBLIC_CONTACT_FORM_ENDPOINT/);
   assert.match(source, /https:\/\/forms\.pitun\.cc\/api\/inquiries/);
   assert.match(source, /JSON\.stringify\(payload\)/);
@@ -90,39 +90,44 @@ test("keeps same-document history out of the static host's RSC navigation loop",
 });
 
 
-test("both Translator pages link to the survey and keep the installer behind submission", async () => {
-  for (const locale of ["zh", "en"]) {
-    const page = (path) => readFile(new URL(`../dist/client/${locale}/${path}index.html`, import.meta.url), "utf8");
-    const home = await page("projects/translator/");
+test("the localized free release offers inquiries and keeps the Mac installer behind the form", async () => {
+  for (const [locale, name] of [["zh", "很 Local 本地翻译"], ["en", "Hen Local Translator"]]) {
+    const page = (route) => readFile(new URL("../dist/client/" + locale + "/" + route + "index.html", import.meta.url), "utf8");
+    const translator = await page("projects/translator/");
     const form = await page("contact/");
-    assert.match(home, /<meta name="theme-color" content="#0003fe"/i);
-    assert.match(home, /<strong>Hen Local Translator<\/strong>/);
-    for (const html of [home, form]) {
-      assert.match(html, /<title>[^<]*Hen Local Translator/);
-      assert.doesNotMatch(html, /live\s+translator|Hen Local Hen Local/i);
+    const home = await page("");
+    for (const html of [home, translator, form]) {
+      assert.ok(html.includes(name));
+      assert.doesNotMatch(html, /modelscope\.cn|\.dmg\b|latest\.json|Download beta|测试版|试用问卷|Beta survey|Hen-Local-Translator\/releases/i);
     }
-    const path = `href="/${locale}/contact/"`;
-    for (const section of ['section class="hero"', 'section class="access-section"']) {
-      const start = home.indexOf(`<${section}`);
-      assert.notEqual(start, -1);
-      const end = home.indexOf(`</${section.split(" ")[0]}>`, start);
-      const label = locale === "zh" ? "下载 beta" : "Download beta";
-      const links = [...home.slice(start, end).matchAll(/<a\b([^>]*)>([^<]*)<\/a>/g)];
-      assert.deepEqual(links.filter(([, attrs]) => attrs.includes(path)).map(([, , text]) => text), [label]);
+    for (const html of [translator, form]) {
+      assert.ok(html.includes('content="' + name + '"'));
+      assert.ok(html.includes(locale === "zh" ? "免费使用，无需登录" : "free without sign-in"));
+      assert.ok(html.includes('https://henlocal.com/projects/translator-interface-' + locale + '.webp'));
     }
-    const surveyNote = locale === "zh" ? "提交问卷后即可免费下载 Mac 测试版。" : "Submit the survey to download the free Mac beta.";
-    assert.ok(home.includes(surveyNote));
-    assert.ok(form.includes(surveyNote));
-    for (const html of [home, form]) {
-      assert.doesNotMatch(html, /modelscope\.cn|href="[^"]*\.dmg|Stripe|US\$20|¥|特惠价|成本方式|询价|订阅版下载准备中|special monthly offer|120 free minutes/i);
+    assert.ok(translator.includes(locale === "zh" ? "暂未开放下载" : "Public downloads are not yet available"));
+    assert.match(translator, /1\.3\.0/);
+    assert.ok(translator.includes('/' + locale + '/contact/#mac-installer'));
+    assert.match(form, /id="mac-installer"/);
+    assert.ok(form.includes("1.3.0-beta.8"));
+    assert.ok(form.includes("6.3 GB"));
+    assert.ok(translator.includes(locale === "zh" ? "获取 Mac 离线安装包" : "Get the Mac offline installer"));
+    assert.ok(form.includes(locale === "zh" ? "Mac 离线安装包" : "Mac offline installer"));
+    assert.doesNotMatch(translator + form, /旧版|旧版本|(?:old|previous|older|legacy) (?:version|release|(?:Mac |offline )*installer)/i);
+    assert.ok(translator.includes(locale === "zh" ? "23 种语言" : "23 languages"));
+    assert.equal(translator.split('href="/' + locale + '/contact/"').length - 1, 2);
+    for (const view of ["interface", "multi", "captions", "settings"]) {
+      assert.ok(translator.includes('src="/projects/translator-' + view + '-' + locale + '.webp"'));
     }
+    assert.ok(form.includes('href="/' + locale + '/projects/translator/"'));
+    assert.doesNotMatch(translator, /github\.com\/Hen-Local\/Hen-Local-Translator/);
   }
 });
 
 test("the catalog and dedicated pages expose the verified project destinations before hydration", async () => {
   const org = "https://github.com/Hen-Local";
   const destinations = {
-    translator: { repo: "Hen-Local-Translator", action: "contact/" },
+    translator: { action: "contact/" },
     player: { repo: "Hen-Local-Player", action: org + "/Hen-Local-Player/releases/latest" },
     "meeting-agent": { repo: "Hen-Local-Meeting-Agent", action: org + "/Hen-Local-Meeting-Agent#quickstart" },
   };
@@ -132,7 +137,7 @@ test("the catalog and dedicated pages expose the verified project destinations b
     const hero = home.match(/<main\b[^>]*>\s*(<section\b[\s\S]*?<\/section>)/)?.[1];
     const heroLinks = [...hero.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]*)/g)];
     assert.deepEqual(heroLinks.map(([, href]) => href), [`/${locale}/projects/translator/`, org]);
-    assert.equal(heroLinks[0][2].trim(), locale === "en" ? "Check out Hen Local Translator" : "了解 Hen Local Translator");
+    assert.equal(heroLinks[0][2].trim(), locale === "en" ? "Explore Hen Local Translator" : "了解很 Local 本地翻译");
     assert.match(home, /id="about"/);
     const menu = home.match(/<details[^>]*class="project-menu"[\s\S]*?<\/details>/)?.[0];
     const catalog = home.match(/<section id="projects"[\s\S]*?<\/section>/)?.[0];
@@ -147,7 +152,7 @@ test("the catalog and dedicated pages expose the verified project destinations b
       assert.match(card[2], /<h3>/);
       assert.match(card[2], /<img\b/);
       const project = await readPage(path);
-      assert.ok(project.includes(`href="${org}/${repo}"`));
+      if (repo) assert.ok(project.includes(`href="${org}/${repo}"`));
       assert.ok(project.includes(`href="${id === "translator" ? "/" + locale + "/" : ""}${action}"`));
       const screenshots = [...project.matchAll(/<img[^>]* src="(\/projects\/[^"]+)"/g)];
       assert.ok(screenshots.length > 0);

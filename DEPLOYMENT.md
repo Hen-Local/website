@@ -73,8 +73,13 @@ API responses so validation does not create fake production inquiries.
 After pushing, confirm the **Deploy website to GitHub Pages** workflow succeeds
 and verify the published contact page.
 
-## Mac beta download
+## Translator availability
 
-Both language versions of the Hen Local Translator project page link to the survey at `/zh/contact/` or `/en/contact/`. The form shows the Mac download button only after the inquiry service confirms a saved response with HTTP 201 and a receipt ID. The button uses the public ModelScope installer in `app/data/mac-beta.json`. Update its URL and version together when replacing the beta. The public file link can be shared after submission.
+Version 1.3.0 is free to use without an account. Its installer stays private.
+The Mac offline installer (1.3.0-beta.8, about 6.3 GB) is still
+available through the contact form. Only a saved inquiry with a receipt ID
+shows the download link. The Pages workflow checks a small range
+of that file before deploying. Never substitute a private Release URL.
 
-The Pages build verifies a small byte range of the installer without downloading the whole file. The paid release is tracked separately in [launch acceptance #48](https://github.com/Hen-Local/Hen-Local-Translator/issues/48).
+The localized screenshots in `public/projects/` use the 1.3.0 preview
+with sample captions. See `public/projects/sources.json` for provenance.

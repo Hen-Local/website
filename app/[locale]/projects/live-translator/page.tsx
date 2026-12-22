@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { getMessages } from "../../../../i18n/messages";
 import { pageMetadata } from "../../../../i18n/metadata";
 import { isLocale, locales, localizedHref } from "../../../../i18n/routing";
 
@@ -21,6 +22,6 @@ export default async function Page({ params }: RouteProps) {
     <script id="translator-redirect" dangerouslySetInnerHTML={{
       __html: `location.replace(${JSON.stringify(href)} + location.search + location.hash);`,
     }} />
-    <a href={href}>Hen Local Translator</a>
+    <a href={href}>{getMessages(locale).catalog.translator.name}</a>
   </>;
 }

@@ -6,13 +6,14 @@
       "en": "English"
     },
     "currentLanguage": "English",
-    "downloadBeta": "Download beta",
-    "surveyNote": "Submit the survey to download the free Mac beta.",
     "macRequirements": "Apple silicon Mac · macOS 14 or later",
-    "brandName": "Hen Local"
+    "brandName": "Hen Local",
+    "contactAction": "Discuss your setup",
+    "availability": "Version 1.3.0 is free without sign-in.",
+    "installerLink": "Get the Mac offline installer"
   },
   "translator": {
-    "previewLabel": "Hen Local Translator interface preview",
+    "previewLabel": "Hen Local Translator screenshots",
     "nav": {
       "0": "How it works",
       "1": "Events",
@@ -23,7 +24,7 @@
       "0": "Live meeting translation",
       "1": "on your Mac."
     },
-    "lede": "Get bilingual captions and translated speech as people speak. Audio stays on your Mac.",
+    "lede": "Choose a pair from 23 languages. When speakers switch languages, the translation direction changes automatically. Speech recognition and translation run on your Mac.",
     "projectGalleryLabel": "Events",
     "projectPrevious": "Previous events",
     "projectNext": "More events",
@@ -31,19 +32,6 @@
     "projectPause": "Pause automatic scrolling",
     "projectPlay": "Resume automatic scrolling",
     "projectScaleLabel": "Event size",
-    "app": {
-      "ready": "Ready",
-      "route": "Translation languages",
-      "source": "Source",
-      "target": "Translation",
-      "sourceValue": "English",
-      "targetValue": "Chinese",
-      "input": "Meeting audio · Bilingual captions · Translated speech",
-      "start": "Start translation",
-      "live": "Live captions",
-      "sampleSource": "The audio stays on this Mac.",
-      "sampleTarget": "音频保留在这台 Mac 上。"
-    },
     "useCases": {
       "0": {
         "0": "Presentations",
@@ -82,7 +70,7 @@
     "faqs": {
       "0": {
         "0": "Do I need internet access?",
-        "1": "You need internet access for the download. Once the models are ready, recognition, translation, and captions work offline."
+        "1": "An internet connection is needed to download the models on first use. Once they are ready, recognition, translation and captions work offline."
       },
       "1": {
         "0": "Which Macs are supported?",
@@ -90,7 +78,7 @@
       },
       "2": {
         "0": "Where are audio and transcripts stored?",
-        "1": "Audio is processed on your Mac, and transcripts are stored locally by default. You can export or share the records yourself."
+        "1": "Audio is processed on your Mac. Turn on Auto-save transcript under Settings → Subtitles to keep a local bilingual record. Open the transcript folder from the same pane."
       },
       "3": {
         "0": "Which devices can I connect?",
@@ -99,14 +87,42 @@
       "4": {
         "0": "When should I use a professional interpreter?",
         "1": "You can try it in routine meetings and training. Use a professional interpreter or human review for high-stakes events or when professional accountability is required."
+      },
+      "5": {
+        "0": "Which translation mode should I use?",
+        "1": "Use One-way for a talk in a single language. Choose Auto two-way when two languages alternate. Choose Multilingual to translate several spoken languages into one language for the audience."
+      },
+      "6": {
+        "0": "Do I need an account or a subscription?",
+        "1": "Version 1.3.0 is free to use, with no sign-in or time limit.Public downloads are not yet available for the 1.3.0 release."
+      },
+      "7": {
+        "0": "Which languages can I listen to?",
+        "1": "All 23 languages are available for captions. Spoken translations currently support Chinese and English using compatible Apple voices installed on your Mac."
       }
     },
-    "commercialTitle": "Try the free Mac beta",
-    "hardwareAlt": "An audio interface, USB microphone, or wireless microphone connects to the Mac, with bilingual captions sent to a display over HDMI or screen casting."
+    "hardwareAlt": "An audio interface, USB microphone, or wireless microphone connects to the Mac, with bilingual captions sent to a display over HDMI or screen casting.",
+    "seeCaptions": "See live captions",
+    "inquiryTitle": "Planning a live event?",
+    "inquiryIntro": "Tell us which languages, microphones and displays you plan to use. We can help you choose a setup for the room.",
+    "previews": {
+      "interface": {
+        "title": "Auto two-way",
+        "alt": "Hen Local Translator set to automatic two-way translation between Chinese and English with side-by-side captions."
+      },
+      "multi": {
+        "title": "Multilingual",
+        "alt": "Automatic language detection with English as the target language."
+      },
+      "settings": {
+        "title": "Settings",
+        "alt": "Version 1.3.0 settings with General, Translation, Audio, Subtitles and Account."
+      }
+    }
   },
   "contact": {
     "back": "Back to Hen Local Translator",
-    "title": "Beta survey",
+    "title": "Talk to us about your setup",
     "replyTitle": "System requirements",
     "privacy": "Please leave out confidential details, other people’s information, recordings, and transcripts.",
     "fields": {
@@ -114,18 +130,23 @@
       "email": "Email",
       "organization": "Organization",
       "message": "Use case",
-      "consent": "I agree that HEN LOCAL may collect my answers to understand my needs and contact me about my feedback."
+      "consent": "I agree that Hen Local may use these details to understand my needs and respond to my inquiry."
     },
     "placeholders": {
-      "message": "For example, I’d like English and Chinese captions for a workshop."
+      "message": "For example, we’re hosting a workshop in English and Chinese with two wireless microphones and a projector."
     },
-    "submit": "Submit survey",
+    "submit": "Send inquiry",
     "sending": "Submitting…",
-    "success": "Survey submitted",
-    "error": "Couldn’t submit the survey. Please try again.",
+    "success": "Thanks for getting in touch",
+    "error": "We couldn’t send your inquiry. Please try again.",
     "messageTooLong": "Please shorten your description and try again.",
-    "installerNote": "Offline installer · about 6.3 GB",
-    "organizationHint": "For personal use, enter “Individual”."
+    "organizationHint": "For personal use, enter “Individual”.",
+    "intro": "Tell us how you plan to use Hen Local Translator, including the languages, audio equipment and screens at your event.",
+    "confirmation": "We’ve received your details. If you asked a question, we’ll reply by email.",
+    "installerTitle": "Mac offline installer",
+    "installerNote": "Submit the form to get the download link.",
+    "downloadInstaller": "Download installer",
+    "installerSize": "About 6.3 GB"
   },
   "events": {
     "0": {
@@ -162,23 +183,23 @@
   "seo": {
     "home": {
       "title": "Hen Local · Local-first AI projects",
-      "description": "Open-source AI experiences for communication, media, and everyday collaboration."
+      "description": "Translate live conversations, watch videos and organize meeting notes on your own device."
     },
     "contact": {
-      "title": "Beta survey — Hen Local Translator",
-      "description": "Submit the survey to download the free Mac beta."
+      "title": "Setup inquiries — Hen Local Translator",
+      "description": "Tell us how you plan to use Hen Local Translator, including the languages, audio equipment and screens at your event."
     }
   },
   "umbrella": {
     "navigation": "Main navigation",
     "projects": "Projects",
     "about": "About",
-    "eyebrow": "Open-source · Local-first AI",
+    "eyebrow": "Local-first AI",
     "headlineFirst": "Intelligence",
     "headlineSecond": "that stays",
     "headlineAccent": "local.",
-    "intro": "Open-source AI experiences for communication, media, and everyday collaboration.",
-    "checkOutTranslator": "Check out Hen Local Translator",
+    "intro": "Translate live conversations, watch videos and organize meeting notes on your own device.",
+    "checkOutTranslator": "Explore Hen Local Translator",
     "ourProjects": "Our projects",
     "flagship": "Flagship project",
     "liveLabel": "Live translation",
@@ -191,18 +212,17 @@
     "aboutCopy": "Hen Local builds AI tools that run where you use them. Keep your audio, media, and transcripts on your device, and help shape the projects on GitHub.",
     "features": "Features",
     "repository": "GitHub repository",
-    "privateRepo": "Private GitHub repository",
-    "technical": "From audio to captions",
-    "technicalCopy": "Dora connects audio capture, Qwen3-ASR speech recognition, and a local translation model. The Mac app displays the original and translated text together in a resizable subtitle window.",
-    "translatorShot": "Hen Local Translator interface preview with language, audio input, and subtitle controls.",
+    "technical": "Many languages, one caption feed",
+    "technicalCopy": "Set English as the target in Multilingual mode. As speakers switch between Chinese, French and Japanese, their words appear on the left and the English translation stays on the right. Send the caption window to a separate display.",
+    "translatorShot": "Multilingual captions with Chinese, French and Japanese on the left and English on the right.",
     "screenshots": "Screenshots"
   },
   "catalog": {
     "translator": {
       "name": "Hen Local Translator",
       "title": "Hen Local Translator for Mac",
-      "teaser": "Real-time translation. Across languages, without relying on the cloud.",
-      "description": "Follow live speech with bilingual captions and translated audio on your Mac. Explore the workflow, conference deployments, and free beta.",
+      "teaser": "Follow conversations in 23 languages with bilingual captions that switch direction as speakers change languages.",
+      "description": "Hen Local Translator 1.3.0 brings one-way, automatic two-way and multilingual translation to your Mac. Get live captions in 23 languages, free without signing in.",
       "explore": "Explore Hen Local Translator"
     },
     "player": {

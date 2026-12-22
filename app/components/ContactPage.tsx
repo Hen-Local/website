@@ -5,8 +5,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { localizedHref } from "../../i18n/routing";
 import SpotIllustration from "./SpotIllustration";
 import { SiteHeader } from "./SiteNavigation";
+import macInstaller from "../data/mac-beta.json";
 import { createInquiryPayload, hasSavedInquiry } from "../contact/inquiry";
-import macBeta from "../data/mac-beta.json";
 
 const formEndpoint = process.env.NEXT_PUBLIC_CONTACT_FORM_ENDPOINT?.trim()
   || "https://forms.pitun.cc/api/inquiries";
@@ -16,11 +16,12 @@ export default function ContactPage() {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error" | "too-long">("idle");
   const t = useTranslations("contact");
   const common = useTranslations("common");
+  const installerDetails = `v${macInstaller.version} · ${t("installerSize")}`;
   const translatorHref = localizedHref(locale, "translator");
-  const downloadLink = useRef<HTMLAnchorElement>(null);
+  const confirmation = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
-    if (status === "success") downloadLink.current?.focus();
+    if (status === "success") confirmation.current?.focus();
   }, [status]);
 
   async function submitInquiry(event: FormEvent<HTMLFormElement>) {
@@ -35,7 +36,7 @@ export default function ContactPage() {
         body: JSON.stringify(payload),
         headers: { Accept: "application/json", "Content-Type": "application/json" },
       });
-      if (!await hasSavedInquiry(response)) throw new Error("Survey was not saved");
+      if (!await hasSavedInquiry(response)) throw new Error("Inquiry was not saved");
       form.reset();
       setStatus("success");
     } catch (error) {
@@ -52,10 +53,19 @@ export default function ContactPage() {
       <section className="contact-intro">
         <div>
           <a className="back-to-projects" href={translatorHref}>← {t("back")}</a>
-          <h1 id="survey-title">{status === "success" ? t("success") : t("title")}</h1>
-          {status !== "success" && <p>{common("surveyNote")}</p>}
+          <h1>{status === "success" ? t("success") : t("title")}</h1>
+          {status !== "success" && <p>{t("intro")}</p>}
         </div>
-        <aside><strong>{t("replyTitle")}</strong><span>{common("macRequirements")}</span></aside>
+        <aside id="mac-installer">
+          <strong>{t("replyTitle")}</strong>
+          <span>{common("macRequirements")}</span>
+          <span>{common("availability")}</span>
+          {status !== "success" && <div className="installer-info">
+            <strong>{t("installerTitle")}</strong>
+            <span>{t("installerNote")}</span>
+            <span>{installerDetails}</span>
+          </div>}
+        </aside>
       </section>
 
       <section className="contact-content">
@@ -65,9 +75,12 @@ export default function ContactPage() {
         </aside>
 
         {status === "success" ? (
-          <div className="inquiry-form survey-download">
-            <a ref={downloadLink} aria-describedby="survey-title beta-details" className="button button-primary" href={macBeta.url}>{common("downloadBeta")}</a>
-            <p id="beta-details">v{macBeta.version} · {t("installerNote")}</p>
+          <div className="inquiry-form inquiry-confirmation">
+            <p ref={confirmation} tabIndex={-1} role="status">{t("confirmation")}</p>
+            <a className="button button-primary" href={macInstaller.url} aria-describedby="installer-size">
+              {t("downloadInstaller")} <span aria-hidden="true">↓</span>
+            </a>
+            <p id="installer-size">{t("installerTitle")} · {installerDetails}</p>
           </div>
         ) : <form className="inquiry-form" onSubmit={submitInquiry} aria-busy={status === "sending"}>
           <input className="honeypot" type="text" name="_gotcha" tabIndex={-1} autoComplete="off" />

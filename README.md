@@ -22,7 +22,7 @@ This endpoint is public configuration, not a credential.
 
 Chinese and English use `next-intl`, with statically exported pages at `/zh/`,
 `/en/`, their respective `projects/translator/`, `projects/player/`, and
-`projects/meeting-agent/` pages, and the Hen Local Translator beta survey at `contact/`. These URLs render the correct text,
+`projects/meeting-agent/` pages, and the Hen Local Translator inquiry form at `contact/`. These URLs render the correct text,
 HTML language, page metadata, canonical URL, and language alternatives before
 JavaScript loads. The locale in the URL is authoritative.
 Older links to the translator project redirect to `projects/translator/` in the

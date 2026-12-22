@@ -27,8 +27,8 @@ test("exports the matching desktop and mobile workflow artwork for each language
 
 test("exports both languages with localized content and SEO before hydration", async () => {
   for (const [locale, htmlLanguage, titles] of [
-    ["zh", "zh-CN", ["让智能", "试用问卷", "会议实时翻译", "播放器", "会议助手"]],
-    ["en", "en", ["Intelligence", "Beta survey", "Live meeting translation", "Player", "Meeting Agent"]],
+    ["zh", "zh-CN", ["让智能", "使用咨询", "会议实时翻译", "播放器", "会议助手"]],
+    ["en", "en", ["Intelligence", "Talk to us about your setup", "Live meeting translation", "Player", "Meeting Agent"]],
   ]) {
     for (const [index, page] of ["", "contact/", "projects/translator/", "projects/player/", "projects/meeting-agent/"].entries()) {
       const path = `${locale}/${page}`;
@@ -116,7 +116,7 @@ test("previous project URLs keep the locale, query and section when redirected",
     const html = await readExport(`${locale}/projects/live-translator/`);
     const destination = `/${locale}/projects/translator/`;
     assert.ok(html.includes(`rel="canonical" href="https://henlocal.com${destination}"`));
-    assert.ok(html.includes(`href="${destination}">Hen Local Translator</a>`));
+    assert.ok(html.includes(`href="${destination}">${locale === "zh" ? "很 Local 本地翻译" : "Hen Local Translator"}</a>`));
     const script = html.match(/<script id="translator-redirect">([\s\S]*?)<\/script>/)?.[1];
     assert.ok(script);
     let target;

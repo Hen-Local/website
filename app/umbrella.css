@@ -138,10 +138,12 @@
 .project-gallery { border-top: 1px solid var(--line); }
 .project-gallery > div, .translator-architecture { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4vw; }
 .project-gallery figure, .translator-architecture figure { margin: 0; }
-.project-gallery img, .translator-architecture img { display: block; width: auto; max-height: 350px; margin-inline: auto; border: 1px solid var(--line); }
-.project-gallery figcaption, .translator-architecture figcaption { margin-top: 10px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.project-gallery img { display: block; width: auto; max-height: 350px; margin-inline: auto; border: 1px solid var(--line); }
+.project-gallery figcaption { margin-top: 10px; color: var(--muted); font-size: 12px; line-height: 1.7; }
 .translator-sections { display: flex; gap: 14px 24px; flex-wrap: wrap; padding: 16px var(--page-gutter); border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 600; }
 .translator-sections a:hover { color: var(--blue); }
+.translator-architecture img { width: 100%; height: auto; display: block; border-radius: 8px; }
+.translator-architecture a { cursor: zoom-in; }
 .translator-architecture { align-items: center; border-bottom: 1px solid var(--line); }
 .contact-intro .back-to-projects { margin-bottom: 12px; }
 

@@ -10,8 +10,13 @@ import { events } from "../data/events";
 import ProjectCarousel from "./ProjectCarousel";
 import WorkflowDiagram from "./WorkflowDiagram";
 import SpotIllustration from "./SpotIllustration";
-import { projects as catalog } from "../data/projects";
-import { SiteHeader, SiteFooter, ExternalArrow } from "./SiteNavigation";
+import { SiteHeader, SiteFooter } from "./SiteNavigation";
+
+const previews = [
+  { id: "interface", width: 1360, height: 848 },
+  { id: "multi", width: 1360, height: 848 },
+  { id: "settings", width: 1680, height: 1136 },
+] as const;
 
 const sceneIllustrations = ["scene-keynote", "scene-workshop", "scene-forum", "scene-hybrid"] as const;
 
@@ -26,7 +31,8 @@ export default function TranslatorPage() {
   const eventT = useTranslations("events");
   const translatorMessages = useMessages().translator;
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
-  const screenshot = `/projects/translator-interface-${locale}.webp`;
+  const [preview, setPreview] = useState<typeof previews[number]["id"]>("interface");
+  const captions = `/projects/translator-captions-${locale}.webp`;
   const contactHref = localizedHref(locale, "contact");
   function messageKeys<Key extends "nav" | "localValues" | "useCases" | "faqs">(key: Key) {
     return Object.keys(translatorMessages[key]) as Array<keyof Messages["translator"][Key] & string>;
@@ -43,34 +49,38 @@ export default function TranslatorPage() {
     <main id="top" data-locale={locale} data-project="translator">
       <section className="hero" id="product" aria-labelledby="product-title">
         <div className="hero-copy">
-          <div className="eyebrow-row"><span className="pill"><i /> {product("name")}</span></div>
+          <div className="translator-brand">
+            <img src="/projects/translator-icon.png" width="48" height="48" alt="" />
+            <strong>{product("name")}</strong>
+            <span>1.3.0</span>
+          </div>
           <h1 className="hero-title" id="product-title">{t("hero.0")}<br /><em>{t("hero.1")}</em></h1>
           <p className="hero-lede">{t("lede")}</p>
-          <p className="beta-invite">{common("surveyNote")}</p>
           <div className="hero-actions">
-            <a className="button button-primary" href={contactHref}>{common("downloadBeta")}</a>
-            <a className="button button-light" href={catalog.translator.repository}>{umbrella("privateRepo")} <ExternalArrow /></a>
+            <a className="button button-primary" href={contactHref}>{common("contactAction")} <span aria-hidden="true">→</span></a>
+            <a className="button button-light" href="#captions">{t("seeCaptions")} <span aria-hidden="true">↓</span></a>
           </div>
-          <p className="requirements">{common("macRequirements")}</p>
+          <p className="requirements">
+            {common("macRequirements")}<br />
+            {common("availability")} <a href={contactHref + "#mac-installer"}>{common("installerLink")}</a>
+          </p>
         </div>
 
-        <div className="product-stage" aria-label={t("previewLabel")}>
-          <div className="stage-accent" />
-          <div className="app-window">
-            <div className="window-bar">
-              <div className="window-brand"><span className="window-logo" aria-hidden="true" /><strong>{product("name")}</strong></div>
-              <span className="ready"><i /> {t("app.ready")}</span>
-            </div>
-            <div className="route-label">{t("app.route")}</div>
-            <div className="language-route">
-              <div><span>{t("app.source")}</span><strong>{t("app.sourceValue")}</strong></div><b aria-hidden="true">⇄</b><div><span>{t("app.target")}</span><strong>{t("app.targetValue")}</strong></div>
-            </div>
-            <div className="waveform" aria-hidden="true">{[14,24,38,18,31,52,26,60,35,20,44,29,54,34,18,42,25,48,16].map((height, index) => <i key={index} style={{ height }} />)}</div>
-            <div className="launch-row"><span>{t("app.input")}</span><strong>{t("app.start")}&nbsp; →</strong></div>
+        <div className="translator-preview" role="group" aria-label={t("previewLabel")}>
+          <div className="preview-frame" aria-live="polite">
+            {previews.map(({ id, width, height }) => {
+              const src = `/projects/translator-${id}-${locale}.webp`;
+              return <a key={id} href={src} hidden={preview !== id}>
+                <img src={src} width={width} height={height} alt={t(`previews.${id}.alt`)}
+                  loading={id === "interface" ? "eager" : "lazy"} />
+              </a>;
+            })}
           </div>
-          <div className="subtitle-card">
-            <div className="subtitle-topline"><span><i /> {t("app.live")}</span><span>{t("app.sourceValue")} → {t("app.targetValue")}</span></div>
-            <p lang="en">{t("app.sampleSource")}</p><strong lang="zh-CN">{t("app.sampleTarget")}</strong>
+          <div className="preview-choices">
+            {previews.map(({ id }) => <button key={id} type="button"
+              aria-pressed={preview === id} onClick={() => setPreview(id)}>
+              {t(`previews.${id}.title`)}
+            </button>)}
           </div>
         </div>
       </section>
@@ -85,9 +95,9 @@ export default function TranslatorPage() {
         <WorkflowDiagram locale={locale} labels={{ diagramLabel: t("diagramLabel") }} />
       </section>
 
-      <section className="translator-architecture">
+      <section className="translator-architecture" id="captions">
         <div><h2 className="section-title">{umbrella("technical")}</h2><p className="hero-lede">{umbrella("technicalCopy")}</p></div>
-        <figure><a href={screenshot}><img src={screenshot} width="1530" height="1020" alt={umbrella("translatorShot")} loading="lazy" /></a><figcaption>{umbrella("translatorShot")}</figcaption></figure>
+        <figure><a href={captions}><img src={captions} width="1760" height="852" alt={umbrella("translatorShot")} loading="lazy" /></a></figure>
       </section>
       <ProjectCarousel projects={projects} />
 
@@ -123,9 +133,10 @@ export default function TranslatorPage() {
       </section>
 
       <section className="access-section">
-        <div className="access-mark"><img src="/logo-mark.png" width="1024" height="1024" alt="" /></div>
-        <div><h2>{t("commercialTitle")}</h2><p>{common("surveyNote")}</p></div>
-        <div className="access-actions"><a className="button button-primary" href={contactHref}>{common("downloadBeta")}</a></div>
+        <div><h2>{t("inquiryTitle")}</h2><p>{t("inquiryIntro")}</p></div>
+        <div className="access-actions">
+          <a className="button button-primary" href={contactHref}>{common("contactAction")} <span aria-hidden="true">→</span></a>
+        </div>
       </section>
 
     </main>

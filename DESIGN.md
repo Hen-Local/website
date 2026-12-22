@@ -1,6 +1,6 @@
 # Hen Local website design guide
 
-Use the Hen Local Translator workflow drawing as the visual reference for Hen Local. Across the homepage, project pages, and beta survey, the recurring elements are black pen lines on white, small strokes of vivid color, and the site's existing sans-serif typography.
+Use the Hen Local Translator workflow drawing as the visual reference for Hen Local. Across the homepage, project pages, and inquiry form, the recurring elements are black pen lines on white, small strokes of vivid color, and the site's existing sans-serif typography.
 
 ![Hen Local workflow reference showing a microphone, local translation on a laptop, and bilingual captions at a talk](public/workflow/translation-flow-desktop-en.png)
 
@@ -54,6 +54,6 @@ The homepage hero links directly to Hen Local Translator. The catalog gives it a
 
 Each catalog card is a single link that includes the sketch, title, and action. Separate cards with white space and a pale tint of the project color. Keep card titles in plain ink. On hover or keyboard focus, deepen the tint and move the action arrow slightly to the right. Keyboard focus also outlines the full card. With reduced motion enabled, use the color and focus cues alone.
 
-Use the shared hero, navigation, button styles, and page gutter for project introductions. Place product-specific screenshots and features below the introduction. The Hen Local Translator page also carries its live caption demonstration, workflow, beta survey link, and full conference showcase. The homepage links to that showcase through a compact GOSIM section.
+Use the shared hero, navigation, button styles, and page gutter for project introductions. Place product-specific screenshots and features below the introduction. The Hen Local Translator page also carries its live caption demonstration, workflow, inquiry form link, and full conference showcase. The homepage links to that showcase through a compact GOSIM section.
 
 When reviewing a change, compare the new artwork directly with the reference above. Open both locales at a desktop width and a narrow phone width. Check that long titles wrap, drawings retain their proportions, the Projects menu is keyboard accessible, and the production pages load only the expected font for their locale.
